@@ -1,0 +1,39 @@
+name: CI — Lighthouse & Link Check
+
+on:
+  push:
+    branches: [main, portfolio-upgrade]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Serve site
+        run: npx -y serve . -l 8080 &
+        env:
+          CI: true
+
+      - name: Wait for server
+        run: sleep 3
+
+      - name: Run Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: http://localhost:8080
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress '*.html'
+          fail: false
