@@ -1,531 +1,573 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Seeram Giridhar — Java Developer & Backend Engineer. B.Tech CSE student building REST APIs, backend systems, and full-stack web applications." />
-  <meta name="theme-color" content="#141414" />
-  <meta property="og:title" content="Seeram Giridhar — Java Developer & Backend Engineer" />
-  <meta property="og:description" content="Portfolio of Seeram Giridhar, a Computer Science Engineering student specializing in Java, Spring Boot, SQL, and backend development." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/" />
-  <meta property="og:image" content="[OG_IMAGE]" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Seeram Giridhar — Java Developer & Backend Engineer" />
-  <meta name="twitter:description" content="Portfolio of Seeram Giridhar, a Computer Science Engineering student specializing in Java, Spring Boot, SQL, and backend development." />
-  <meta name="twitter:image" content="[OG_IMAGE]" />
-  <link rel="canonical" href="https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e50914'/><text x='50' y='68' font-family='system-ui' font-size='48' font-weight='700' fill='white' text-anchor='middle'>SG</text></svg>" />
-  <title>Seeram Giridhar | Java Developer & Backend Engineer</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="Seeram Giridhar — Java Developer &amp; Backend Engineer. B.Tech CSE student shipping REST APIs, backend systems and full-stack web apps."/>
+  <meta name="theme-color" content="#141414"/>
+  <meta property="og:title" content="Seeram Giridhar — Java Developer &amp; Backend Engineer"/>
+  <meta property="og:description" content="Streaming-style portfolio of Seeram Giridhar — Java, SQL, REST, backend development."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/"/>
+  <meta property="og:image" content="[OG_IMAGE]"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Seeram Giridhar — Java Developer &amp; Backend Engineer"/>
+  <meta name="twitter:image" content="[OG_IMAGE]"/>
+  <link rel="canonical" href="https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23e6121d'/><text x='50' y='70' font-family='system-ui' font-size='50' font-weight='700' fill='white' text-anchor='middle'>SG</text></svg>"/>
+  <title>Seeram Giridhar | Java Developer &amp; Backend Engineer</title>
 
-  <!-- Theme: prevent flash -->
-  <script>
-    (function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:light)').matches){document.documentElement.setAttribute('data-theme','light')}})();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
 
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Person",
-    "name":"Seeram Giridhar",
-    "jobTitle":"Computer Science Engineering Student",
-    "email":"mailto:giridharpandu22@gmail.com",
-    "url":"https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/",
-    "sameAs":["https://linkedin.com/in/seeramgiridhar","https://github.com/SeeramGiridhar"],
-    "address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"},
-    "knowsAbout":["Java","SQL","REST APIs","Spring Boot","Python","JavaScript","Backend Development"]
-  }
+  {"@context":"https://schema.org","@type":"Person","name":"Seeram Giridhar","jobTitle":"Computer Science Engineering Student","email":"mailto:giridharpandu22@gmail.com","url":"https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/","sameAs":["https://linkedin.com/in/seeramgiridhar","https://github.com/SeeramGiridhar"],"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"},"knowsAbout":["Java","SQL","REST APIs","Python","JavaScript","Backend Development"]}
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Scroll progress bar -->
-  <div class="scroll-progress" aria-hidden="true"></div>
+<!-- ══════ WHO'S VIEWING (first visit only) ══════ -->
+<dialog class="profile-gate" id="profile-gate" aria-label="Choose your profile" aria-modal="true">
+  <div class="pg-inner">
+    <h2 class="pg-title">Who's viewing?</h2>
+    <div class="pg-grid">
+      <button class="pg-card" data-target="#recruiter-path" type="button">
+        <div class="pg-avatar" style="background:#e6121d">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4z"/></svg>
+        </div>
+        <span>Recruiter</span>
+      </button>
+      <button class="pg-card" data-target="#projects" type="button">
+        <div class="pg-avatar" style="background:#2563eb">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <span>Hiring Manager</span>
+      </button>
+      <button class="pg-card" data-target="#github-row" type="button">
+        <div class="pg-avatar" style="background:#059669">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        </div>
+        <span>Developer</span>
+      </button>
+      <button class="pg-card" data-target="#top" type="button">
+        <div class="pg-avatar" style="background:#7c3aed">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <span>Guest</span>
+      </button>
+    </div>
+    <button class="pg-skip" id="pg-skip" type="button">Skip →</button>
+  </div>
+</dialog>
 
-  <!-- ═══════════ HEADER ═══════════ -->
-  <header class="site-header" id="top">
-    <div class="header-inner">
-      <a class="logo" href="#top" aria-label="Seeram Giridhar — home">
-        <svg class="logo-svg" width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
-          <rect width="100" height="100" rx="20" fill="var(--accent)"/>
-          <text x="50" y="68" font-family="system-ui" font-size="48" font-weight="700" fill="white" text-anchor="middle">SG</text>
-        </svg>
-      </a>
-
-      <nav id="site-nav" class="main-nav" aria-label="Primary navigation">
-        <a href="#about" data-nav>About</a>
-        <a href="#skills" data-nav>Skills</a>
-        <a href="#projects" data-nav>Projects</a>
-        <a href="#education" data-nav>Education</a>
-        <a href="#contact" data-nav class="nav-cta">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
-          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+<!-- ══════ HEADER ══════ -->
+<header class="nf-header" id="top">
+  <div class="nf-header-inner">
+    <a class="nf-wordmark" href="#top" aria-label="Home">GIRIDHAR</a>
+    <nav class="nf-nav" id="site-nav" aria-label="Primary">
+      <a href="#top" data-nav class="active">Home</a>
+      <a href="#projects" data-nav>Projects</a>
+      <a href="#skills-row" data-nav>Skills</a>
+      <a href="#certs-row" data-nav>Certifications</a>
+      <a href="#contact" data-nav>Contact</a>
+    </nav>
+    <div class="nf-header-right">
+      <div class="nf-search" id="nf-search">
+        <button class="nf-search-toggle" type="button" aria-label="Search" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
-          <span></span><span></span><span></span>
+        <input class="nf-search-input" type="search" placeholder="Titles, tech, tags…" aria-label="Search portfolio"/>
+      </div>
+      <div class="nf-bell" id="nf-bell">
+        <button class="nf-bell-toggle" type="button" aria-label="What's new" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="nf-bell-dot" aria-hidden="true"></span>
+        </button>
+        <div class="nf-bell-dropdown" role="menu" hidden>
+          <div class="nf-bell-item" role="menuitem">
+            <strong>New Cert:</strong> Lab — Troubleshoot Your Code Using IBM Bob
+            <span class="nf-bell-date">Jul 2026</span>
+          </div>
+          <div class="nf-bell-item" role="menuitem">
+            <strong>New Cert:</strong> Amazon Q Introduction
+            <span class="nf-bell-date">Dec 2025</span>
+          </div>
+          <div class="nf-bell-item" role="menuitem">
+            <strong>Project:</strong> CEM — College Event Management
+            <span class="nf-bell-date">2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="nf-profile-menu" id="nf-profile">
+        <button class="nf-profile-btn" type="button" aria-label="Profile menu" aria-expanded="false">
+          <svg class="nf-profile-avatar" width="32" height="32" viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#e6121d"/><text x="50" y="68" font-family="system-ui" font-size="48" font-weight="700" fill="white" text-anchor="middle">SG</text></svg>
+          <svg class="nf-caret" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="nf-profile-dropdown" role="menu" hidden>
+          <a role="menuitem" href="Seeram_Giridhar_Resume.pdf" download>📄 Resume</a>
+          <a role="menuitem" href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer">🐙 GitHub</a>
+          <a role="menuitem" href="https://linkedin.com/in/seeramgiridhar" target="_blank" rel="noreferrer">💼 LinkedIn</a>
+          <a role="menuitem" href="#contact">✉️ Contact</a>
+        </div>
+      </div>
+    </div>
+    <button class="nf-hamburger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ══════ HERO BILLBOARD ══════ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="hero-grain"></div>
+      <div class="hero-vignette"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Open to Internships
+      </div>
+      <h1 id="hero-title" class="hero-title">SEERAM<br/>GIRIDHAR</h1>
+      <p class="hero-tagline">Engineering reliable backend systems &amp; shipping real projects while finishing my B.Tech.</p>
+      <div class="hero-meta">
+        <span>Graduating 2028</span><span class="meta-dot">·</span>
+        <span>B.Tech CSE</span><span class="meta-dot">·</span>
+        <span>Hyderabad</span><span class="meta-dot">·</span>
+        <span>Java · SQL · REST</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-play" href="#projects">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          View Projects
+        </a>
+        <button class="btn-info" type="button" data-modal="about-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          More Info
         </button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="main">
-    <!-- ═══════════ HERO ═══════════ -->
-    <section class="hero" aria-labelledby="hero-title">
-      <!-- Animated background blobs -->
-      <div class="hero-bg" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="hero-grid-overlay"></div>
+  <!-- ══════ ROW 1: 30-SECOND RECRUITER PATH ══════ -->
+  <section class="row-section" id="recruiter-path" aria-labelledby="row-recruiter" role="region">
+    <div class="row-header"><h2 id="row-recruiter" class="row-title">Start Here: 30-Second Recruiter Path</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track ranked-track" role="list">
+        <a class="card ranked-card" href="#projects" role="listitem" data-tags="projects" tabindex="0">
+          <span class="ranked-num">1</span>
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#e6121d,#7c1d1d)"><span class="card-label">Projects</span></div>
+          <div class="card-title">My Work</div>
+        </a>
+        <a class="card ranked-card" href="Seeram_Giridhar_Resume.pdf" download role="listitem" data-tags="resume" tabindex="0">
+          <span class="ranked-num">2</span>
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#1d4ed8,#1e3a5f)"><span class="card-label">Resume</span></div>
+          <div class="card-title">Download PDF</div>
+        </a>
+        <a class="card ranked-card" href="#contact" role="listitem" data-tags="contact email" tabindex="0">
+          <span class="ranked-num">3</span>
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#059669,#134e3a)"><span class="card-label">Contact</span></div>
+          <div class="card-title">Get in Touch</div>
+        </a>
       </div>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
 
-      <div class="hero-content reveal">
-        <div class="hero-text">
-          <div class="availability-badge">
-            <span class="pulse-dot"></span>
-            Open to Internships
+  <!-- ══════ ROW 2: FEATURED PROJECTS ══════ -->
+  <section class="row-section" id="projects" aria-labelledby="row-projects" role="region">
+    <div class="row-header"><h2 id="row-projects" class="row-title">Featured Projects</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track" role="list">
+
+        <!-- IASO-MED -->
+        <article class="card project-card" role="listitem" data-tags="html css javascript api ai-dev github healthcare" data-modal="modal-iaso" id="card-iaso" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#e6121d 0%,#831010 50%,#141414 100%)">
+            <!-- [SCREENSHOT_IASO_MED] -->
+            <span class="card-label">IASO-MED</span>
           </div>
-          <h1 id="hero-title" class="hero-name">
-            Seeram<br><span class="gradient-text">Giridhar</span>
-          </h1>
-          <p class="hero-roles" aria-label="Roles">
-            <span class="typed-text" data-roles='["Java Developer","Backend Engineer in the Making","REST API Builder","Problem Solver"]'>Java Developer</span>
-            <span class="typed-cursor" aria-hidden="true">|</span>
-          </p>
-          <p class="hero-tagline">
-            Engineering reliable backend systems with <strong>Java</strong>, <strong>SQL</strong>, and <strong>REST APIs</strong> — shipping real projects while finishing my B.Tech.
-          </p>
-          <div class="hero-pills">
-            <span class="pill">Graduating 2028</span>
-            <span class="pill">Open to Internships</span>
-            <span class="pill">Java · SQL · REST</span>
+          <div class="card-title">IASO-MED</div>
+          <div class="card-hover-info">
+            <div class="chi-buttons">
+              <a class="chi-btn chi-btn-play" href="[LIVE_DEMO_URL_IASO]" aria-label="Live demo of IASO-MED"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></a>
+              <button class="chi-btn" type="button" data-modal="modal-iaso" aria-label="Details about IASO-MED"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+            </div>
+            <div class="chi-meta">
+              <span class="tag tag-green">MVP Live</span>
+              <span>AI-Assisted</span>
+            </div>
+            <div class="chi-tags">HTML · CSS · JS · API · AI-dev</div>
           </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>
-              View Projects
-            </a>
-            <a class="btn btn-secondary" href="Seeram_Giridhar_Resume.pdf" download>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Resume
-            </a>
-            <a class="btn btn-icon" href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a class="btn btn-icon" href="https://linkedin.com/in/seeramgiridhar" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
+        </article>
+
+        <!-- CEM -->
+        <article class="card project-card" role="listitem" data-tags="javascript github college events admin student" data-modal="modal-cem" id="card-cem" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#b20710 0%,#3d0c11 50%,#141414 100%)">
+            <!-- [SCREENSHOT_CEM] -->
+            <span class="card-label">CEM</span>
           </div>
+          <div class="card-title">College Event Management</div>
+          <div class="card-hover-info">
+            <div class="chi-buttons">
+              <button class="chi-btn" type="button" data-modal="modal-cem" aria-label="Details about CEM"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+            </div>
+            <div class="chi-meta"><span class="tag tag-outline">College Project</span></div>
+            <div class="chi-tags">JavaScript · GitHub</div>
+          </div>
+        </article>
+
+        <!-- Upcoming Spring Boot -->
+        <article class="card project-card card-planned" role="listitem" data-tags="spring boot java rest api mysql maven planned" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#374151,#1f2937)">
+            <span class="card-label">Coming Soon</span>
+            <svg class="card-arch" viewBox="0 0 280 50" aria-label="Planned: Client → REST API → Service → DB" width="90%">
+              <style>.ab{fill:none;stroke:#666;stroke-width:1;rx:6}.at{fill:#aaa;font-family:Inter,sans-serif;font-size:9px;text-anchor:middle}.aa{stroke:#e6121d;stroke-width:1;fill:none;marker-end:url(#ah)}</style>
+              <defs><marker id="ah" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,6 2.5,0 5" fill="#e6121d"/></marker></defs>
+              <rect class="ab" x="2" y="14" width="52" height="24"/><text class="at" x="28" y="30">Client</text>
+              <line class="aa" x1="56" y1="26" x2="74" y2="26"/>
+              <rect class="ab" x="76" y="14" width="60" height="24"/><text class="at" x="106" y="30">REST API</text>
+              <line class="aa" x1="138" y1="26" x2="156" y2="26"/>
+              <rect class="ab" x="158" y="14" width="52" height="24"/><text class="at" x="184" y="30">Service</text>
+              <line class="aa" x1="212" y1="26" x2="228" y2="26"/>
+              <rect class="ab" x="230" y="14" width="46" height="24"/><text class="at" x="253" y="30">DB</text>
+            </svg>
+          </div>
+          <div class="card-title">[SPRING_BOOT_PROJECT_NAME]</div>
+          <div class="card-hover-info">
+            <div class="chi-meta"><span class="tag tag-dashed">In Development</span></div>
+            <div class="chi-tags">Spring Boot · Java · REST · MySQL</div>
+            <p class="chi-note">Planned architecture — illustrative</p>
+          </div>
+        </article>
+
+      </div>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ══════ ROW 3: CONTINUE BUILDING ══════ -->
+  <section class="row-section" aria-labelledby="row-building" role="region">
+    <div class="row-header"><h2 id="row-building" class="row-title">Continue Building</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track" role="list">
+        <article class="card" role="listitem" data-tags="iaso-med healthcare progress" data-modal="modal-iaso" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#e6121d,#831010)"><span class="card-label">IASO-MED</span></div>
+          <div class="card-progress"><div class="card-progress-fill" style="width:70%"></div></div>
+          <div class="card-title">~70% of planned features</div>
+        </article>
+        <article class="card" role="listitem" data-tags="spring boot java backend progress" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#374151,#1f2937)"><span class="card-label">Spring Boot</span></div>
+          <div class="card-progress"><div class="card-progress-fill" style="width:[PROGRESS]%"></div></div>
+          <div class="card-title">[SPRING_BOOT_PROJECT_NAME]</div>
+        </article>
+        <article class="card" role="listitem" data-tags="dsa leetcode hackerrank progress" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#7c3aed,#4c1d95)"><span class="card-label">DSA</span></div>
+          <div class="card-progress"><div class="card-progress-fill" style="width:[PROGRESS]%"></div></div>
+          <div class="card-title">Data Structures &amp; Algorithms</div>
+        </article>
+      </div>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ══════ ROW 4: SKILLS ══════ -->
+  <section class="row-section" id="skills-row" aria-labelledby="row-skills" role="region">
+    <div class="row-header"><h2 id="row-skills" class="row-title">Skills</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track" role="list">
+        <div class="card skill-card" role="listitem" data-tags="java c python sql javascript html css languages" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#f97316,#92400e)"><span class="card-label">Languages</span></div>
+          <div class="card-title">Java · C · Python · SQL · JS · HTML/CSS</div>
         </div>
-
-        <!-- Decorative code window -->
-        <div class="code-window" aria-hidden="true">
-          <div class="code-titlebar">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-            <span class="code-filename">App.java</span>
-          </div>
-          <pre class="code-body"><code><span class="kw">public class</span> <span class="cls">Application</span> {
-  <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
-    System.out.println(<span class="str">"Building something great..."</span>);
-  }
-}</code></pre>
+        <div class="card skill-card" role="listitem" data-tags="java spring boot rest sql mysql postgresql backend" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#e6121d,#7c1d1d)"><span class="card-label">Backend</span></div>
+          <div class="card-title">Java · Spring Boot · REST · SQL · MySQL</div>
+          <div class="card-hover-info"><div class="chi-tags">Spring Boot, REST, MySQL/PostgreSQL marked <em>Learning</em></div></div>
+        </div>
+        <div class="card skill-card" role="listitem" data-tags="git github maven docker postman antigravity tools" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#2563eb,#1e3a5f)"><span class="card-label">Tools</span></div>
+          <div class="card-title">Git · GitHub · Maven · Docker · Postman · Antigravity</div>
+          <div class="card-hover-info"><div class="chi-tags">Maven, Docker, Postman marked <em>Learning</em></div></div>
+        </div>
+        <div class="card skill-card" role="listitem" data-tags="ai power bi data" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#8b5cf6,#4c1d95)"><span class="card-label">AI &amp; Data</span></div>
+          <div class="card-title">AI Fundamentals · AI-assisted Dev · Power BI</div>
         </div>
       </div>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
 
-      <div class="scroll-indicator" aria-hidden="true">
-        <span>Scroll</span>
-        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1" width="8" height="14" rx="4"/><line x1="8" y1="5" x2="8" y2="8"/><polyline points="3 17 8 22 13 17"/></svg>
+  <!-- ══════ ROW 5: CURRENTLY LEARNING ══════ -->
+  <section class="row-section" aria-labelledby="row-learning" role="region">
+    <div class="row-header"><h2 id="row-learning" class="row-title">Currently Learning</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track" role="list">
+        <div class="card card-learning" role="listitem" data-tags="dsa data structures algorithms learning" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#7c3aed,#4c1d95)"><span class="card-label">DSA</span></div>
+          <div class="card-title">Data Structures &amp; Algorithms</div>
+        </div>
+        <div class="card card-learning" role="listitem" data-tags="system design basics learning" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#0891b2,#164e63)"><span class="card-label">Sys Design</span></div>
+          <div class="card-title">System Design Basics</div>
+        </div>
+        <div class="card card-learning" role="listitem" data-tags="spring boot rest mysql postgresql docker maven postman learning" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#059669,#134e3a)"><span class="card-label">Backend Stack</span></div>
+          <div class="card-title">Spring Boot · REST · MySQL · Docker · Maven</div>
+        </div>
       </div>
-    </section>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
 
-    <!-- Tech marquee -->
-    <div class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Java</span><span>·</span><span>Spring Boot</span><span>·</span><span>REST APIs</span><span>·</span><span>SQL</span><span>·</span><span>Python</span><span>·</span><span>JavaScript</span><span>·</span><span>Git</span><span>·</span><span>Maven</span><span>·</span><span>Docker</span><span>·</span><span>Postman</span><span>·</span>
-        <span>Java</span><span>·</span><span>Spring Boot</span><span>·</span><span>REST APIs</span><span>·</span><span>SQL</span><span>·</span><span>Python</span><span>·</span><span>JavaScript</span><span>·</span><span>Git</span><span>·</span><span>Maven</span><span>·</span><span>Docker</span><span>·</span><span>Postman</span><span>·</span>
+  <!-- ══════ ROW 6: CERTIFICATIONS ══════ -->
+  <section class="row-section" id="certs-row" aria-labelledby="row-certs" role="region">
+    <div class="row-header"><h2 id="row-certs" class="row-title">Certifications</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track" role="list">
+        <a class="card cert-card" role="listitem" href="[CERT_LINK_IBM]" target="_blank" rel="noreferrer" data-tags="ibm bob troubleshoot certification" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#1d4ed8,#0f172a)"><span class="card-label">IBM</span></div>
+          <div class="card-title">Lab: Troubleshoot Your Code Using IBM Bob</div>
+          <div class="card-sub">IBM SkillsBuild · Jul 2026</div>
+        </a>
+        <a class="card cert-card" role="listitem" href="[CERT_LINK_AWS]" target="_blank" rel="noreferrer" data-tags="aws amazon q certification" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#f59e0b,#78350f)"><span class="card-label">AWS</span></div>
+          <div class="card-title">Amazon Q Introduction</div>
+          <div class="card-sub">AWS Training &amp; Certification · Dec 2025</div>
+        </a>
+        <a class="card cert-card" role="listitem" href="[CERT_LINK_POWERBI]" target="_blank" rel="noreferrer" data-tags="power bi certification" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#eab308,#713f12)"><span class="card-label">Power BI</span></div>
+          <div class="card-title">Power BI Workshop</div>
+          <div class="card-sub">OfficeMaster · Feb 2025</div>
+        </a>
+      </div>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ══════ ROW 7: EDUCATION ══════ -->
+  <section class="row-section" aria-labelledby="row-edu" role="region">
+    <div class="row-header"><h2 id="row-edu" class="row-title">Education</h2></div>
+    <div class="row-scroll">
+      <button class="row-arrow row-arrow-l" aria-label="Scroll left" data-dir="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <div class="row-track" role="list">
+        <div class="card edu-card" role="listitem" data-tags="btech cse computer science engineering" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#e6121d,#7c1d1d)">
+            <span class="card-label">B.Tech CSE</span>
+            <span class="edu-current-badge">Current</span>
+          </div>
+          <div class="card-title">St. Peter's Engineering College</div>
+          <div class="card-sub">2025 – 2028 · CGPA: 7.38</div>
+        </div>
+        <div class="card edu-card" role="listitem" data-tags="diploma ece electronics communication" tabindex="0">
+          <div class="card-thumb card-thumb-gradient" style="--g:linear-gradient(135deg,#475569,#1e293b)">
+            <span class="card-label">Diploma ECE</span>
+          </div>
+          <div class="card-title">Central Institute of Tool Design</div>
+          <div class="card-sub">2022 – 2025 · 69%</div>
+        </div>
+      </div>
+      <button class="row-arrow row-arrow-r" aria-label="Scroll right" data-dir="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ══════ ROW 8: FROM MY GITHUB ══════ -->
+  <section class="row-section" id="github-row" aria-labelledby="row-github" role="region">
+    <div class="row-header"><h2 id="row-github" class="row-title">From My GitHub</h2></div>
+    <div class="row-scroll">
+      <div class="row-track" id="github-repos" role="list">
+        <!-- Skeleton cards, replaced by JS -->
+        <div class="card skeleton" aria-hidden="true"><div class="card-thumb"></div><div class="skel-line"></div><div class="skel-line skel-short"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="card-thumb"></div><div class="skel-line"></div><div class="skel-line skel-short"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="card-thumb"></div><div class="skel-line"></div><div class="skel-line skel-short"></div></div>
       </div>
     </div>
+    <div class="row-footer">
+      <a class="row-more" href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer">View all on GitHub →</a>
+      <span class="row-more-sep">·</span>
+      <a class="row-more" href="[LEETCODE_PROFILE_URL]" target="_blank" rel="noreferrer">LeetCode</a>
+      <span class="row-more-sep">·</span>
+      <a class="row-more" href="[HACKERRANK_PROFILE_URL]" target="_blank" rel="noreferrer">HackerRank</a>
+    </div>
+  </section>
 
-    <!-- ═══════════ ABOUT ═══════════ -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="container">
-        <p class="section-number reveal">01</p>
-        <h2 id="about-title" class="section-title reveal">About Me</h2>
-        <div class="bento-grid reveal">
-          <div class="bento-card bento-main">
-            <h3>Who I Am</h3>
-            <p>Computer Science Engineering student with working knowledge of Java, C, Python, SQL, and AI fundamentals. I build and deploy web projects using HTML, CSS, JavaScript, API integration, AI-assisted development, and GitHub version control. Focused on writing clean, maintainable backend code.</p>
-          </div>
-          <div class="bento-card bento-accent">
-            <h3>What I'm Building Towards</h3>
-            <p>An entry-level or internship role in <strong>Java development</strong>, <strong>backend engineering</strong>, or <strong>software development</strong> where I can ship production code and grow as an engineer.</p>
-          </div>
-          <div class="bento-card bento-stat">
-            <div class="stat-value">2028</div>
-            <div class="stat-label">Graduating</div>
-          </div>
-          <div class="bento-card bento-stat">
-            <div class="stat-value">3</div>
-            <div class="stat-label">Projects</div>
-          </div>
-          <div class="bento-card bento-stat">
-            <div class="stat-value">3</div>
-            <div class="stat-label">Certifications</div>
-          </div>
+  <!-- ══════ CONTACT ══════ -->
+  <section class="row-section contact-section" id="contact" aria-labelledby="row-contact" role="region">
+    <div class="row-header"><h2 id="row-contact" class="row-title">Contact</h2></div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>I'm actively looking for <strong>entry-level</strong> and <strong>internship</strong> opportunities in software development, Java development, and backend systems.</p>
+        <div class="contact-quick">
+          <button class="btn-copy-email" data-email="giridharpandu22@gmail.com" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Email
+          </button>
+          <a class="btn-icon-sm" href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+          <a class="btn-icon-sm" href="https://linkedin.com/in/seeramgiridhar" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         </div>
       </div>
-    </section>
+      <form class="contact-form" action="[FORMSPREE_OR_WEB3FORMS_ENDPOINT]" method="POST">
+        <div class="fg"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" required autocomplete="name"/></div>
+        <div class="fg"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" required autocomplete="email"/></div>
+        <div class="fg"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="4" required></textarea></div>
+        <button type="submit" class="btn-play btn-submit">Send Message</button>
+      </form>
+    </div>
+  </section>
 
-    <!-- ═══════════ SKILLS ═══════════ -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="container">
-        <p class="section-number reveal">02</p>
-        <h2 id="skills-title" class="section-title reveal">Technical Skills</h2>
-        <div class="skills-groups reveal">
+  <!-- Search "no results" -->
+  <div class="search-empty" id="search-empty" hidden aria-live="polite">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <p>No results for "<span id="search-empty-q"></span>"</p>
+  </div>
+</main>
 
-          <div class="skill-group">
-            <h3 class="skill-group-title">Languages</h3>
-            <div class="chip-list">
-              <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">J</text></svg>Java</span>
-              <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">C</text></svg>C</span>
-              <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Py</text></svg>Python</span>
-              <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">SQ</text></svg>SQL</span>
-              <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">JS</text></svg>JavaScript</span>
-              <span class="chip"><svg class="chip-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">H</text></svg>HTML / CSS</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3 class="skill-group-title">Backend</h3>
-            <div class="chip-list">
-              <span class="chip">Java</span>
-              <span class="chip chip-learning">Spring Boot <sup class="learning-badge">Learning</sup></span>
-              <span class="chip chip-learning">REST APIs <sup class="learning-badge">Learning</sup></span>
-              <span class="chip">SQL</span>
-              <span class="chip chip-learning">MySQL / PostgreSQL <sup class="learning-badge">Learning</sup></span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3 class="skill-group-title">Tools</h3>
-            <div class="chip-list">
-              <span class="chip">Git</span>
-              <span class="chip">GitHub</span>
-              <span class="chip chip-learning">Maven <sup class="learning-badge">Learning</sup></span>
-              <span class="chip chip-learning">Docker <sup class="learning-badge">Learning</sup></span>
-              <span class="chip chip-learning">Postman <sup class="learning-badge">Learning</sup></span>
-              <span class="chip">Antigravity</span>
-            </div>
-          </div>
-
-          <div class="skill-group skill-group-learning">
-            <h3 class="skill-group-title">Currently Learning</h3>
-            <div class="chip-list">
-              <span class="chip chip-learning">Data Structures & Algorithms <sup class="learning-badge">Learning</sup></span>
-              <span class="chip chip-learning">System Design Basics <sup class="learning-badge">Learning</sup></span>
-              <span class="chip">AI-assisted Development</span>
-              <span class="chip">Power BI</span>
-            </div>
-          </div>
-
-        </div>
+<!-- ══════ MODALS (native <dialog>) ══════ -->
+<!-- About modal -->
+<dialog class="modal" id="about-modal" aria-labelledby="about-modal-title">
+  <div class="modal-banner" style="background:linear-gradient(135deg,#e6121d,#1a1a2e)"></div>
+  <button class="modal-close" type="button" aria-label="Close">&times;</button>
+  <div class="modal-body">
+    <h2 id="about-modal-title" class="modal-title">About Seeram Giridhar</h2>
+    <div class="modal-cols">
+      <div class="modal-desc">
+        <p>Computer Science Engineering student with working knowledge of Java, C, Python, SQL, and AI fundamentals. I build and deploy web projects using HTML, CSS, JavaScript, API integration, AI-assisted development, and GitHub version control.</p>
+        <p>Seeking entry-level or internship roles in <strong>Java development</strong>, <strong>backend engineering</strong>, or <strong>software development</strong>.</p>
       </div>
-    </section>
-
-    <!-- Currently building strip -->
-    <div class="building-strip reveal">
-      <div class="container">
-        <span class="strip-icon">🚧</span>
-        <span><strong>Currently building:</strong> A Spring Boot REST API backend project &nbsp;|&nbsp; <strong>Leveling up:</strong> DSA on <a href="[LEETCODE_PROFILE_URL]" target="_blank" rel="noreferrer">LeetCode</a> / <a href="[HACKERRANK_PROFILE_URL]" target="_blank" rel="noreferrer">HackerRank</a></span>
+      <div class="modal-side">
+        <h3>Genres</h3>
+        <div class="modal-tags"><span>Java</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>Backend</span><span>REST APIs</span></div>
       </div>
     </div>
+  </div>
+</dialog>
 
-    <!-- ═══════════ PROJECTS ═══════════ -->
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="container">
-        <p class="section-number reveal">03</p>
-        <h2 id="projects-title" class="section-title reveal">Featured Projects</h2>
-        <div class="projects-grid reveal">
-
-          <!-- Project 1: IASO-MED -->
-          <article class="project-card tilt-card" id="project-iaso">
-            <div class="card-spotlight" aria-hidden="true"></div>
-            <div class="project-browser">
-              <div class="browser-dots"><span></span><span></span><span></span></div>
-              <div class="browser-url">seeramgiridhar.github.io/IASO-MED</div>
-              <div class="project-screenshot">
-                <!-- [SCREENSHOT_IASO_MED] Replace with: <img src="assets/iaso-med.webp" alt="IASO-MED healthcare dashboard showing patient records" width="600" height="340" loading="lazy" /> -->
-                <div class="screenshot-placeholder">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                  <span>Screenshot coming soon</span>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag tag-accent">AI-Assisted Web App</span>
-                <span class="tag tag-green">MVP Live</span>
-              </div>
-              <h3>IASO-MED</h3>
-              <p class="project-desc">A healthcare web application that organizes patients' previous health data in one place and supports a doctor appointment booking workflow.</p>
-              <p class="project-note"><em>⚠️ Uses demo data only — no real patient data.</em></p>
-              <div class="chip-list chip-list-sm">
-                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">API Integration</span><span class="chip">AI-assisted Dev</span><span class="chip">GitHub</span>
-              </div>
-              <details class="case-study">
-                <summary>Case Study</summary>
-                <div class="case-content">
-                  <div class="case-item"><h4>Problem</h4><p>Patients' health records are scattered across providers, making it hard to get a unified view before appointments.</p></div>
-                  <div class="case-item"><h4>Approach</h4><p>Built a frontend-first MVP with HTML/CSS/JS that consolidates health data into a single dashboard and adds appointment booking.</p></div>
-                  <div class="case-item"><h4>Challenge</h4><p>Structuring the data model for health records without a backend database — used local storage and API integration as interim solutions.</p></div>
-                  <div class="case-item"><h4>What I Learned</h4><p>AI-assisted development workflows with Antigravity, project scoping for MVPs, and deploying static sites via GitHub Pages.</p></div>
-                  <div class="case-item"><h4>Roadmap</h4><p>Add a Spring Boot backend with a proper database, user authentication, and real appointment scheduling APIs.</p></div>
-                </div>
-              </details>
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="[LIVE_DEMO_URL_IASO]" target="_blank" rel="noreferrer">Live Demo</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/SeeramGiridhar/IASO-MED" target="_blank" rel="noreferrer">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2: CEM -->
-          <article class="project-card tilt-card" id="project-cem">
-            <div class="card-spotlight" aria-hidden="true"></div>
-            <div class="project-browser">
-              <div class="browser-dots"><span></span><span></span><span></span></div>
-              <div class="browser-url">github.com/SeeramGiridhar/CEM</div>
-              <div class="project-screenshot">
-                <!-- [SCREENSHOT_CEM] Replace with: <img src="assets/cem.webp" alt="College Event Management System showing event listing" width="600" height="340" loading="lazy" /> -->
-                <div class="screenshot-placeholder">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                  <span>Screenshot coming soon</span>
-                </div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag tag-accent">Web Application</span>
-                <span class="tag tag-outline">College Project</span>
-              </div>
-              <h3>College Event Management <span>(CEM)</span></h3>
-              <p class="project-desc">A web-based system for publishing and managing student events, with separate admin and student workflows.</p>
-              <div class="chip-list chip-list-sm">
-                <span class="chip">JavaScript</span><span class="chip">GitHub</span>
-              </div>
-              <details class="case-study">
-                <summary>Case Study</summary>
-                <div class="case-content">
-                  <div class="case-item"><h4>Problem</h4><p>College events were announced through scattered WhatsApp groups and notice boards — students frequently missed events.</p></div>
-                  <div class="case-item"><h4>Approach</h4><p>Built a centralized platform with admin controls to publish events and a student-facing view to browse and register.</p></div>
-                  <div class="case-item"><h4>Challenge</h4><p>Designing two distinct user flows (admin vs. student) within a single application while keeping the codebase clean.</p></div>
-                  <div class="case-item"><h4>What I Learned</h4><p>Role-based UI design, event-driven JavaScript architecture, and collaborative development through GitHub.</p></div>
-                  <div class="case-item"><h4>Next Steps</h4><p>Add a backend API for persistent event storage, email notifications, and calendar integration.</p></div>
-                </div>
-              </details>
-              <div class="project-actions">
-                <a class="btn btn-secondary btn-sm" href="https://github.com/SeeramGiridhar/CEM" target="_blank" rel="noreferrer">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3: Upcoming Spring Boot project -->
-          <article class="project-card tilt-card project-upcoming" id="project-spring">
-            <div class="card-spotlight" aria-hidden="true"></div>
-            <div class="project-browser">
-              <div class="browser-dots"><span></span><span></span><span></span></div>
-              <div class="browser-url">Coming Soon</div>
-              <div class="project-screenshot project-arch">
-                <!-- Planned architecture diagram (illustrative) -->
-                <svg class="arch-diagram" viewBox="0 0 400 80" width="100%" aria-label="Planned architecture: Client to REST API to Service to Database">
-                  <style>
-                    .arch-box{fill:var(--surface-2);stroke:var(--border);stroke-width:1.5;rx:8}
-                    .arch-text{fill:var(--text);font-family:'Inter',sans-serif;font-size:11px;text-anchor:middle}
-                    .arch-arrow{stroke:var(--accent);stroke-width:1.5;fill:none;marker-end:url(#arrowhead)}
-                  </style>
-                  <defs><marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--accent)"/></marker></defs>
-                  <rect class="arch-box" x="5" y="20" width="75" height="40"/>
-                  <text class="arch-text" x="42" y="45">Client</text>
-                  <line class="arch-arrow" x1="82" y1="40" x2="108" y2="40"/>
-                  <rect class="arch-box" x="110" y="20" width="85" height="40"/>
-                  <text class="arch-text" x="152" y="45">REST API</text>
-                  <line class="arch-arrow" x1="197" y1="40" x2="223" y2="40"/>
-                  <rect class="arch-box" x="225" y="20" width="75" height="40"/>
-                  <text class="arch-text" x="262" y="45">Service</text>
-                  <line class="arch-arrow" x1="302" y1="40" x2="328" y2="40"/>
-                  <rect class="arch-box" x="330" y="20" width="65" height="40"/>
-                  <text class="arch-text" x="362" y="45">Database</text>
-                </svg>
-                <p class="arch-label">Planned architecture — illustrative</p>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag tag-outline">Upcoming</span>
-                <span class="tag tag-learning">In Progress</span>
-              </div>
-              <h3>[SPRING_BOOT_PROJECT_NAME]</h3>
-              <p class="project-desc">A RESTful backend service built with Spring Boot, featuring CRUD operations, proper layered architecture, and database integration.</p>
-              <div class="chip-list chip-list-sm">
-                <span class="chip chip-learning">Spring Boot</span>
-                <span class="chip">Java</span>
-                <span class="chip chip-learning">REST API</span>
-                <span class="chip chip-learning">MySQL</span>
-                <span class="chip chip-learning">Maven</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ GITHUB REPOS ═══════════ -->
-    <section id="github" class="section section-alt" aria-labelledby="github-title">
-      <div class="container">
-        <p class="section-number reveal">04</p>
-        <h2 id="github-title" class="section-title reveal">Open Source</h2>
-        <div class="github-repos reveal" id="github-repos">
-          <!-- JS populates this; fallback below -->
-          <p class="github-fallback">Loading repositories…</p>
-        </div>
-        <div class="github-link reveal">
-          <a class="btn btn-secondary" href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer">View all on GitHub →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ EDUCATION ═══════════ -->
-    <section id="education" class="section" aria-labelledby="education-title">
-      <div class="container">
-        <p class="section-number reveal">05</p>
-        <h2 id="education-title" class="section-title reveal">Education</h2>
-        <div class="timeline reveal">
-          <article class="timeline-item timeline-current">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="tag tag-green tag-sm">Current</span>
-              <h3>B.Tech in Computer Science Engineering</h3>
-              <p class="timeline-school">St. Peter's Engineering College</p>
-              <p class="timeline-meta">2025 – 2028 &nbsp;·&nbsp; <strong>CGPA: 7.38</strong></p>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <h3>Diploma in Electronics & Communication Engineering</h3>
-              <p class="timeline-school">Central Institute of Tool Design</p>
-              <p class="timeline-meta">2022 – 2025 &nbsp;·&nbsp; <strong>Percentage: 69%</strong></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ CERTIFICATIONS ═══════════ -->
-    <section id="certifications" class="section section-alt" aria-labelledby="certs-title">
-      <div class="container">
-        <p class="section-number reveal">06</p>
-        <h2 id="certs-title" class="section-title reveal">Certifications</h2>
-        <div class="certs-grid reveal">
-          <article class="cert-card">
-            <div class="cert-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3>Lab: Troubleshoot Your Code Using IBM Bob</h3>
-            <p class="cert-issuer">IBM SkillsBuild</p>
-            <p class="cert-date">July 2026</p>
-            <a class="cert-link" href="[CERT_LINK_IBM]" target="_blank" rel="noreferrer">View credential →</a>
-          </article>
-          <article class="cert-card">
-            <div class="cert-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3>Amazon Q Introduction</h3>
-            <p class="cert-issuer">AWS Training & Certification</p>
-            <p class="cert-date">December 2025</p>
-            <a class="cert-link" href="[CERT_LINK_AWS]" target="_blank" rel="noreferrer">View credential →</a>
-          </article>
-          <article class="cert-card">
-            <div class="cert-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <h3>Power BI Workshop</h3>
-            <p class="cert-issuer">OfficeMaster</p>
-            <p class="cert-date">February 2025</p>
-            <a class="cert-link" href="[CERT_LINK_POWERBI]" target="_blank" rel="noreferrer">View credential →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ CONTACT ═══════════ -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="container">
-        <p class="section-number reveal">07</p>
-        <h2 id="contact-title" class="section-title reveal">Let's Connect</h2>
-        <div class="contact-grid reveal">
-          <div class="contact-info">
-            <p>I'm open to entry-level and internship opportunities in <strong>software development</strong>, <strong>Java development</strong>, and <strong>backend systems</strong>.</p>
-            <div class="contact-quick">
-              <button class="btn btn-secondary btn-sm copy-email" data-email="giridharpandu22@gmail.com" type="button">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                Copy Email
-              </button>
-              <a class="btn btn-icon" href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              <a class="btn btn-icon" href="https://linkedin.com/in/seeramgiridhar" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </a>
-            </div>
-          </div>
-          <form class="contact-form" action="[FORMSPREE_OR_WEB3FORMS_ENDPOINT]" method="POST">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required autocomplete="name" />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required autocomplete="email" />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ═══════════ FOOTER ═══════════ -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-links">
-        <a href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/seeramgiridhar" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="mailto:giridharpandu22@gmail.com">Email</a>
-        <a href="Seeram_Giridhar_Resume.pdf" download>Resume</a>
-      </div>
-      <span class="footer-copy">© 2026 Seeram Giridhar</span>
-      <button class="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<!-- IASO-MED modal -->
+<dialog class="modal" id="modal-iaso" aria-labelledby="iaso-modal-title">
+  <div class="modal-banner" style="background:linear-gradient(135deg,#e6121d 0%,#831010 50%,#141414 100%)"></div>
+  <button class="modal-close" type="button" aria-label="Close">&times;</button>
+  <div class="modal-body">
+    <h2 id="iaso-modal-title" class="modal-title">IASO-MED</h2>
+    <div class="modal-actions">
+      <a class="btn-play" href="[LIVE_DEMO_URL_IASO]" target="_blank" rel="noreferrer">▶ Live Demo</a>
+      <a class="btn-info" href="https://github.com/SeeramGiridhar/IASO-MED" target="_blank" rel="noreferrer">Source Code</a>
     </div>
-  </footer>
+    <p class="modal-note">⚠️ Uses demo data only — no real patient data.</p>
+    <div class="modal-cols">
+      <div class="modal-desc">
+        <h3>Problem</h3><p>Patients' health records are scattered across providers, making it hard to get a unified view before appointments.</p>
+        <h3>Approach</h3><p>Built a frontend-first MVP with HTML/CSS/JS that consolidates health data into a single dashboard and adds appointment booking.</p>
+        <h3>Challenge</h3><p>Structuring the data model for health records without a backend database — used local storage and API integration as interim solutions.</p>
+        <h3>What I Learned</h3><p>AI-assisted development workflows with Antigravity, project scoping for MVPs, and deploying static sites via GitHub Pages.</p>
+        <h3>Roadmap</h3>
+        <ul><li>Add a Spring Boot backend with proper database</li><li>User authentication</li><li>Real appointment scheduling APIs</li></ul>
+      </div>
+      <div class="modal-side">
+        <h3>Genres</h3>
+        <div class="modal-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API Integration</span><span>AI-assisted Dev</span><span>GitHub</span></div>
+        <h3>Status</h3><span class="tag tag-green">MVP Live</span>
+      </div>
+    </div>
+    <div class="modal-more">
+      <h3>More Like This</h3>
+      <div class="modal-more-cards">
+        <button class="mmc" type="button" data-modal="modal-cem">CEM — College Event Management</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
-  <script src="script.js"></script>
+<!-- CEM modal -->
+<dialog class="modal" id="modal-cem" aria-labelledby="cem-modal-title">
+  <div class="modal-banner" style="background:linear-gradient(135deg,#b20710 0%,#3d0c11 50%,#141414 100%)"></div>
+  <button class="modal-close" type="button" aria-label="Close">&times;</button>
+  <div class="modal-body">
+    <h2 id="cem-modal-title" class="modal-title">College Event Management (CEM)</h2>
+    <div class="modal-actions">
+      <a class="btn-info" href="https://github.com/SeeramGiridhar/CEM" target="_blank" rel="noreferrer">Source Code</a>
+    </div>
+    <div class="modal-cols">
+      <div class="modal-desc">
+        <h3>Problem</h3><p>College events were announced through scattered WhatsApp groups and notice boards — students frequently missed events.</p>
+        <h3>Approach</h3><p>Built a centralized platform with admin controls to publish events and a student-facing view to browse and register.</p>
+        <h3>Challenge</h3><p>Designing two distinct user flows (admin vs. student) within a single application while keeping the codebase clean.</p>
+        <h3>What I Learned</h3><p>Role-based UI design, event-driven JavaScript architecture, and collaborative development through GitHub.</p>
+        <h3>Next Steps</h3>
+        <ul><li>Add a backend API for persistent event storage</li><li>Email notifications and calendar integration</li></ul>
+      </div>
+      <div class="modal-side">
+        <h3>Genres</h3>
+        <div class="modal-tags"><span>JavaScript</span><span>GitHub</span></div>
+        <h3>Status</h3><span class="tag tag-outline">College Project</span>
+      </div>
+    </div>
+    <div class="modal-more">
+      <h3>More Like This</h3>
+      <div class="modal-more-cards">
+        <button class="mmc" type="button" data-modal="modal-iaso">IASO-MED — Healthcare Dashboard</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ══════ FOOTER ══════ -->
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h3>Navigate</h3>
+      <a href="#top">Home</a><a href="#projects">Projects</a><a href="#skills-row">Skills</a><a href="#certs-row">Certifications</a>
+    </div>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <a href="https://github.com/SeeramGiridhar" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/seeramgiridhar" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="mailto:giridharpandu22@gmail.com">Email</a>
+    </div>
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <a href="Seeram_Giridhar_Resume.pdf" download>Resume</a>
+      <a href="#contact">Contact Form</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Seeram Giridhar</span>
+    <button class="back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+  </div>
+</footer>
+
+<!-- Mobile tab bar -->
+<nav class="mobile-tab-bar" aria-label="Mobile navigation">
+  <a href="#top" class="mtb-item active" data-nav-mobile>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#projects" class="mtb-item" data-nav-mobile>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+    <span>Projects</span>
+  </a>
+  <a href="#skills-row" class="mtb-item" data-nav-mobile>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+    <span>Skills</span>
+  </a>
+  <a href="#contact" class="mtb-item" data-nav-mobile>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    <span>Contact</span>
+  </a>
+</nav>
+
+<script src="script.js"></script>
 </body>
 </html>

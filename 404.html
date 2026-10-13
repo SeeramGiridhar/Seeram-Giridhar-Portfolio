@@ -1,41 +1,47 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#141414" />
-  <title>404 — Page Not Found | Seeram Giridhar</title>
-  <script>
-    (function(){var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t)}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:light)').matches){document.documentElement.setAttribute('data-theme','light')}})();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#141414"/>
+  <title>404 — Lost in the Stream | Seeram Giridhar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
   <style>
     .error-page {
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      padding: var(--sp-8);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(circle at center, #1f1f1f 0%, #141414 100%);
     }
     .error-code {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-size: clamp(5rem, 15vw, 12rem); font-weight: 700; line-height: 1;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(6rem, 20vw, 14rem);
+      line-height: 0.9;
+      color: #e6121d;
+      text-shadow: 0 4px 30px rgba(230, 18, 29, 0.4);
+      letter-spacing: 4px;
     }
     .error-msg {
-      font-size: var(--fs-lg); color: var(--text-secondary);
-      margin: var(--sp-4) 0 var(--sp-8);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: #e5e5e5;
+      margin: 1rem 0 2rem;
+      max-width: 500px;
     }
   </style>
 </head>
 <body>
   <div class="error-page">
     <div class="error-code">404</div>
-    <p class="error-msg">This page doesn't exist.</p>
-    <a class="btn btn-primary" href="/">← Back to Portfolio</a>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:1px;">Lost in the Catalog</h1>
+    <p class="error-msg">The title or page you are looking for isn't in this stream.</p>
+    <a class="btn-play" href="index.html">▶ Back to Home</a>
   </div>
 </body>
 </html>
