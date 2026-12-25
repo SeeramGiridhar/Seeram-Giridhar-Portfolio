@@ -902,6 +902,15 @@ img { max-width: 100%; display: block; }
    ═══════════════════════════════════════════════════════════ */
 
 /* ─── GLASSMORPHIC SCROLLED HEADER & ACTIVE NAV ─── */
+main section[id] {
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 901px) {
+  .nf-carousel-prev { left: -20px; }
+  .nf-carousel-next { right: -20px; }
+}
+
 .nf-header.scrolled {
   background: rgba(18, 18, 18, 0.86);
   backdrop-filter: blur(12px);
