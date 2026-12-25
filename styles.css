@@ -1028,9 +1028,60 @@ img { max-width: 100%; display: block; }
   will-change: transform;
 }
 
-/* ─── MOBILE HEADER OVERLAP FIX ─── */
+/* ─── MOBILE HEADER OVERLAP & POLISH ─── */
+.nf-billboard {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .nf-hero-portrait {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    right: auto;
+    transform: none;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 14px;
+    opacity: 0.92;
+    pointer-events: none;
+  }
+}
+
 @media (max-width: 600px) {
-  .nf-billboard { padding-top: 96px; }
+  .nf-billboard {
+    padding-top: 96px;
+    padding-bottom: 40px;
+  }
+  .nf-billboard-meta {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+  .nf-billboard-meta .nf-dot {
+    display: none;
+  }
+  .nf-billboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .nf-billboard-actions .nf-btn-white,
+  .nf-billboard-actions .nf-btn-gray {
+    width: 100%;
+    justify-content: center;
+  }
+  .nf-billboard-actions .nf-btn-circle {
+    width: 44px;
+    height: 44px;
+  }
+  .nf-project-footer .nf-text-link,
+  .nf-footer-links a,
+  .nf-footer-top {
+    display: inline-block;
+    padding: 8px 6px;
+  }
 }
 
 
