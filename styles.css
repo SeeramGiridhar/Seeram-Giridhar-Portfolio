@@ -2014,3 +2014,125 @@ main section[id] {
     display: none !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   v24 POLISH: SCROLL-TO-TOP PROGRESS RING + BUTTON SHIMMER
+   ═══════════════════════════════════════════════════════════ */
+
+/* 3. Scroll-to-Top Floating Button with Circular Progress Ring */
+.nf-scroll-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9990;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.nf-scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.nf-scroll-top:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 10px 26px rgba(229, 9, 20, 0.4);
+}
+
+.nf-scroll-ring {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.nf-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 2.5;
+}
+
+.nf-ring-fill {
+  fill: none;
+  stroke: #e50914;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 131.95;
+  stroke-dashoffset: 131.95;
+  filter: drop-shadow(0 0 6px rgba(229, 9, 20, 0.7));
+}
+
+.nf-scroll-arrow {
+  position: relative;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+/* 4. Diagonal Shimmer Sweep on Primary Hero Buttons */
+.nf-billboard-actions .nf-btn-white,
+.nf-billboard-actions .nf-btn-gray {
+  position: relative;
+  overflow: hidden;
+}
+
+.nf-billboard-actions .nf-btn-white::after,
+.nf-billboard-actions .nf-btn-gray::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.nf-billboard-actions .nf-btn-white:hover::after,
+.nf-billboard-actions .nf-btn-gray:hover::after {
+  animation: nfBtnShimmer 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes nfBtnShimmer {
+  0% { left: -120%; }
+  100% { left: 165%; }
+}
+
+@media (max-width: 600px) {
+  .nf-scroll-top {
+    right: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+  }
+  .nf-scroll-ring {
+    width: 44px;
+    height: 44px;
+  }
+}

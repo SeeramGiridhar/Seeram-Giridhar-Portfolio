@@ -943,3 +943,29 @@ if (toggle && nav) {
     if (meta.has(s)) obs.observe(s);
   });
 })();
+
+
+// ─── v24 SCROLL-TO-TOP PROGRESS RING BUTTON ───
+(function initScrollTopRing() {
+  const btn = document.getElementById('scroll-top-btn');
+  const ring = btn && btn.querySelector('.nf-ring-fill');
+  if (!btn || !ring) return;
+
+  const CIRCUMFERENCE = 2 * Math.PI * 21; // 131.95
+  ring.style.strokeDasharray = String(CIRCUMFERENCE);
+  ring.style.strokeDashoffset = String(CIRCUMFERENCE);
+
+  function update() {
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+    btn.classList.toggle('visible', y > 320);
+  }
+
+  window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+  update();
+})();
