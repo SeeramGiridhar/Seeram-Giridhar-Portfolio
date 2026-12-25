@@ -1073,22 +1073,17 @@ main section[id] {
   right: 4%;
   width: min(48vw, 560px);
   height: min(48vw, 560px);
-  transform: translate3d(0, -48%, 0) scale(0.88);
+  transform: translate3d(0, -48%, 0);
   opacity: 0;
   pointer-events: none;
   z-index: 2;
   will-change: transform, opacity;
-  transition:
-    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: blur(8px);
+  transition: opacity 0.35s ease;
 }
 
 .nf-hero-portrait.entered {
   opacity: 1;
-  filter: blur(0);
-  transform: translate3d(0, -48%, 0) scale(1);
+  transform: translate3d(0, -48%, 0);
   pointer-events: auto;
 }
 
@@ -1311,12 +1306,12 @@ main section[id] {
     width: 248px;
     height: 248px;
     margin: 10px auto 12px;
-    transform: scale(0.88);
+    transform: none;
     pointer-events: none;
   }
 
   .nf-hero-portrait.entered {
-    transform: scale(1);
+    transform: none;
   }
 
   .nf-billboard-content {
