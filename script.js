@@ -738,7 +738,12 @@ if (toggle && nav) {
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
-      audioCtx = new Ctx();
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      // Never hijack <audio> into a suspended AudioContext on mobile — that silences output!
+      if (audioCtx.state !== 'running') return;
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 128;
       analyser.smoothingTimeConstant = 0.82;
@@ -748,7 +753,7 @@ if (toggle && nav) {
       freqData = new Uint8Array(analyser.frequencyBinCount);
       sourceConnected = true;
     } catch {
-      // Fail silently — regular audio playback still works
+      // Fail silently — regular audio playback always continues unmuted
     }
   }
 
@@ -805,15 +810,20 @@ if (toggle && nav) {
 
   async function startAudio() {
     // Never interrupt or restart an already playing song
-    if (!audio.paused) return true;
-    try {
+    if (!audio.paused) {
       ensureAnalyser();
-      if (audioCtx && audioCtx.state === 'suspended') {
-        await audioCtx.resume().catch(() => {});
-      }
+      return true;
+    }
+    try {
       seekToStart();
-      await audio.play();
+      // Call play() FIRST synchronously inside user gesture (no await before play!)
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        await playPromise;
+      }
       if (!initializedStart) seekToStart();
+      // Attach beat analyser only AFTER audio is genuinely unlocked & playing
+      ensureAnalyser();
       return true;
     } catch {
       bindUnlock();
