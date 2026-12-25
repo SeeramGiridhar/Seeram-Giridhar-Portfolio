@@ -314,3 +314,81 @@ if ('IntersectionObserver' in window) {
     });
   });
 })();
+
+
+// ─── SCROLL PROGRESS BAR + PARALLAX ───
+(function initScrollFX() {
+  const bar = document.createElement('div');
+  bar.className = 'nf-scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  const orbs = document.querySelector('.nf-hero-orbs');
+  const portrait = document.querySelector('.nf-hero-portrait');
+
+  let ticking = false;
+  function updateScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    bar.style.width = `${pct.toFixed(2)}%`;
+
+    if (!reducedMotion && scrollTop < window.innerHeight * 1.2) {
+      if (orbs) orbs.style.transform = `translate3d(0, ${(scrollTop * 0.14).toFixed(1)}px, 0)`;
+      if (portrait) portrait.style.transform = `translate3d(0, calc(-48% + ${(scrollTop * 0.08).toFixed(1)}px), 0)`;
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  }, { passive: true });
+  updateScroll();
+})();
+
+// ─── STAGGERED & DIRECTIONAL SCROLL REVEALS ───
+(function initDirectionalReveals() {
+  const aboutCards = document.querySelectorAll('.nf-about-card');
+  aboutCards.forEach((card, i) => {
+    card.classList.add(i % 2 === 0 ? 'reveal-left' : 'reveal-right');
+    card.style.transitionDelay = `${i * 90}ms`;
+  });
+
+  const skillCards = document.querySelectorAll('.nf-skill-card');
+  skillCards.forEach((card, i) => {
+    card.classList.add('reveal-up');
+    card.style.transitionDelay = `${i * 80}ms`;
+  });
+
+  const projectCards = document.querySelectorAll('.nf-project-card');
+  projectCards.forEach((card, i) => {
+    card.classList.add('reveal-zoom');
+    card.style.transitionDelay = `${i * 120}ms`;
+  });
+
+  const eduCards = document.querySelectorAll('.nf-edu-card');
+  eduCards.forEach((card, i) => {
+    card.classList.add('reveal-up');
+    card.style.transitionDelay = `${i * 90}ms`;
+  });
+
+  const targets = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-zoom');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('visible'));
+    return;
+  }
+
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  targets.forEach(el => obs.observe(el));
+})();

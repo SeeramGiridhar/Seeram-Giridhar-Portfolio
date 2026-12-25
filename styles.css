@@ -1032,3 +1032,67 @@ img { max-width: 100%; display: block; }
 @media (max-width: 600px) {
   .nf-billboard { padding-top: 96px; }
 }
+
+
+/* ─── SCROLL-TRIGGERED ANIMATIONS & PROGRESS BAR ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+.nf-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #831010 0%, #e50914 60%, #ff4d55 100%);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+  z-index: 10000;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-zoom {
+  opacity: 0;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up { transform: translateY(28px); }
+.reveal-left { transform: translateX(-32px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-zoom { transform: scale(0.95) translateY(18px); }
+
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-zoom.visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.nf-project-card .nf-project-poster-bg {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-project-card:hover .nf-project-poster-bg {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .nf-scroll-progress { display: none; }
+}
