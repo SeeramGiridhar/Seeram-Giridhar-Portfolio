@@ -885,19 +885,20 @@ if (toggle && nav) {
   });
 })();
 
-// 5. Scroll-Linked Stats Count-Up — replays on EVERY scroll into view
+// 5. Scroll-Linked Stats Count-Up — replays smoothly on every scroll in & About click
 (function initStatsCountUp() {
+  const statsWrap = document.querySelector('.nf-about-card-stats');
   const stats = document.querySelectorAll('.nf-about-stat strong');
-  if (!stats.length || reducedMotion || !('IntersectionObserver' in window)) return;
+  if (!statsWrap || !stats.length || reducedMotion || !('IntersectionObserver' in window)) return;
 
-  const meta = new WeakMap();
+  const items = [];
   stats.forEach(el => {
     const textNode = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
     if (!textNode) return;
     const raw = textNode.textContent.trim();
     const match = raw.match(/^([\d.]+)(.*)$/);
     if (!match) return;
-    meta.set(el, {
+    items.push({
       textNode,
       raw,
       target: parseFloat(match[1]),
@@ -906,41 +907,58 @@ if (toggle && nav) {
       raf: 0
     });
   });
+  if (!items.length) return;
 
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const m = meta.get(entry.target);
-      if (!m) return;
-
+  function playCountUp() {
+    items.forEach(m => {
       if (m.raf) {
         cancelAnimationFrame(m.raf);
         m.raf = 0;
       }
-
-      if (entry.isIntersecting) {
-        const dur = 1100;
-        const start = performance.now();
-        function tick(now) {
-          const p = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          m.textNode.textContent = (m.target * eased).toFixed(m.decimals) + m.suffix;
-          if (p < 1) {
-            m.raf = requestAnimationFrame(tick);
-          } else {
-            m.textNode.textContent = m.raw;
-            m.raf = 0;
-          }
+      const dur = 1400;
+      const start = performance.now();
+      m.textNode.textContent = (0).toFixed(m.decimals) + m.suffix;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = m.target * eased;
+        m.textNode.textContent = (m.decimals === 0 ? Math.round(val) : val.toFixed(m.decimals)) + m.suffix;
+        if (p < 1) {
+          m.raf = requestAnimationFrame(tick);
+        } else {
+          m.textNode.textContent = m.raw;
+          m.raf = 0;
         }
-        m.raf = requestAnimationFrame(tick);
+      }
+      m.raf = requestAnimationFrame(tick);
+    });
+  }
+
+  function resetZero() {
+    items.forEach(m => {
+      if (m.raf) {
+        cancelAnimationFrame(m.raf);
+        m.raf = 0;
+      }
+      m.textNode.textContent = (0).toFixed(m.decimals) + m.suffix;
+    });
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        playCountUp();
       } else {
-        // Reset cleanly so next scroll into view counts up again from 0
-        m.textNode.textContent = (0).toFixed(m.decimals) + m.suffix;
+        resetZero();
       }
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.15 });
 
-  stats.forEach(s => {
-    if (meta.has(s)) obs.observe(s);
+  obs.observe(statsWrap);
+
+  // Also replay cleanly if user taps About nav link
+  document.querySelectorAll('a[href="#about"]').forEach(a => {
+    a.addEventListener('click', () => setTimeout(playCountUp, 350));
   });
 })();
 
