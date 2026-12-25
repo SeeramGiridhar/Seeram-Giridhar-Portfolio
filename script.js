@@ -75,12 +75,11 @@ if (toggle && nav) {
   }, { passive: true });
 })();
 
-// ─── ADVANCED INTERACTIVE TECHNICAL SKILLS SHOWCASE ───
+// ─── ADVANCED GLASS TECHNICAL SKILLS CAROUSEL ───
 (function initAdvancedSkills() {
   const track = document.getElementById('skills-track');
   const dotsWrap = document.getElementById('skills-dots');
   const cards = Array.from(document.querySelectorAll('.nf-skill-card.nf-skill-pro'));
-  const pills = Array.from(document.querySelectorAll('.nf-filter-pill'));
   if (!track || !cards.length) return;
 
   // Arrow navigation
@@ -105,59 +104,12 @@ if (toggle && nav) {
     });
   }
 
-  // Animated % counter + progress fill on viewport entry
-  function animatePct(card) {
-    const pctEl = card.querySelector('.nf-skill-pct');
-    const fill = card.querySelector('.nf-skill-fill');
-    const targetPct = parseInt(card.dataset.pct, 10) || 0;
-    if (reducedMotion) {
-      if (pctEl) pctEl.textContent = `${targetPct}%`;
-      if (fill) fill.style.width = `${targetPct}%`;
-      return;
-    }
-    if (fill) {
-      fill.style.width = '0%';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          fill.style.width = `${targetPct}%`;
-        });
-      });
-    }
-    if (pctEl) {
-      const start = performance.now();
-      const dur = 1100;
-      function step(now) {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        pctEl.textContent = `${Math.round(targetPct * eased)}%`;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-  }
-
-  if ('IntersectionObserver' in window) {
-    const barObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animatePct(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.35 });
-    cards.forEach(card => barObserver.observe(card));
-  } else {
-    cards.forEach(animatePct);
-  }
-
-  // Pagination dots synchronized with visible cards & scroll
-  let visibleCards = cards.slice();
-
+  // Pagination dots synchronized with cards & scroll
   function buildDots() {
     if (!dotsWrap) return;
     dotsWrap.innerHTML = '';
-    if (visibleCards.length <= 1) return;
-    visibleCards.forEach((card, idx) => {
+    if (cards.length <= 1) return;
+    cards.forEach((card, idx) => {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'nf-carousel-dot' + (idx === 0 ? ' active' : '');
@@ -173,11 +125,11 @@ if (toggle && nav) {
   }
 
   function updateFocusDot() {
-    if (!dotsWrap || !visibleCards.length) return;
+    if (!dotsWrap || !cards.length) return;
     const scrollMid = track.scrollLeft + 40;
     let activeIdx = 0;
     let minDist = Infinity;
-    visibleCards.forEach((card, i) => {
+    cards.forEach((card, i) => {
       const dist = Math.abs(card.offsetLeft - track.offsetLeft - scrollMid);
       if (dist < minDist) {
         minDist = dist;
@@ -186,36 +138,12 @@ if (toggle && nav) {
     });
     const dots = dotsWrap.querySelectorAll('.nf-carousel-dot');
     dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
-    visibleCards.forEach((c, i) => c.classList.toggle('is-focused', i === activeIdx && visibleCards.length > 1));
+    cards.forEach((c, i) => c.classList.toggle('is-focused', i === activeIdx));
   }
 
   track.addEventListener('scroll', () => requestAnimationFrame(updateFocusDot), { passive: true });
   buildDots();
   updateFocusDot();
-
-  // Category filter pills
-  pills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      const cat = pill.dataset.filter;
-      pills.forEach(p => {
-        const active = p === pill;
-        p.classList.toggle('active', active);
-        p.setAttribute('aria-selected', String(active));
-      });
-      visibleCards = [];
-      cards.forEach(card => {
-        const show = cat === 'all' || card.dataset.cat === cat;
-        card.classList.toggle('is-hidden', !show);
-        if (show) {
-          visibleCards.push(card);
-          animatePct(card);
-        }
-      });
-      track.scrollTo({ left: 0, behavior: 'smooth' });
-      buildDots();
-      updateFocusDot();
-    });
-  });
 
   // Desktop drag-to-scroll
   if (!isTouchDevice) {

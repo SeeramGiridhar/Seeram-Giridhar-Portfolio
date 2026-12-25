@@ -1782,3 +1782,95 @@ main section[id] {
 @media (prefers-reduced-motion: reduce) {
   .nf-particle-overlay { display: none; }
 }
+
+
+/* ─── v16 POLISH: FULL-WIDTH CLEAR STATS BAR & CLEAN SKILL COUNT BADGES ─── */
+.nf-about-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.nf-about-card-stats {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 24px 28px;
+}
+
+.nf-about-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nf-about-stat:last-child {
+  border-right: none;
+}
+
+.nf-about-stat strong {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.nf-about-stat strong span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--nf-red);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.nf-about-stat .nf-stat-label {
+  color: var(--nf-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.nf-skill-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nf-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nf-skill-card.nf-skill-pro {
+  justify-content: flex-start;
+}
+
+.nf-skill-card.nf-skill-pro .nf-chips {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .nf-about-grid {
+    grid-template-columns: 1fr;
+  }
+  .nf-about-card-stats {
+    grid-template-columns: 1fr 1fr;
+    padding: 20px 14px;
+    gap: 14px 10px;
+  }
+  .nf-about-stat {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 10px 8px;
+  }
+  .nf-about-stat:nth-child(3),
+  .nf-about-stat:nth-child(4) {
+    border-bottom: none;
+  }
+}
