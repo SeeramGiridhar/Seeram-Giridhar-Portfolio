@@ -145,6 +145,25 @@ if ('IntersectionObserver' in window) {
         const angle = Math.random() * Math.PI * 2;
         const dist = size * (0.65 + Math.random() * 0.85);
 
+        // Netflix cinematic crimson-to-white tint based on brightness
+        const t = brightness / 255;
+        let pr, pg, pb, pa;
+        if (t < 0.45) {
+          // Deep shadows: dark crimson -> Netflix red
+          const k = t / 0.45;
+          pr = Math.round(130 + 99 * k);
+          pg = Math.round(10 + 10 * k);
+          pb = Math.round(12 + 12 * k);
+          pa = 0.55 + 0.3 * k;
+        } else {
+          // Highlights: Netflix red -> warm white
+          const k = (t - 0.45) / 0.55;
+          pr = Math.round(229 + 26 * k);
+          pg = Math.round(20 + 215 * k);
+          pb = Math.round(24 + 211 * k);
+          pa = 0.8 + 0.2 * k;
+        }
+
         particles.push({
           tx: x,
           ty: y,
@@ -153,7 +172,7 @@ if ('IntersectionObserver' in window) {
           vx: 0,
           vy: 0,
           r: radius,
-          color: `rgba(${r}, ${g}, ${b}, ${Math.min(1, 0.55 + brightness / 280)})`
+          color: `rgba(${pr}, ${pg}, ${pb}, ${pa.toFixed(2)})`
         });
       }
     }
