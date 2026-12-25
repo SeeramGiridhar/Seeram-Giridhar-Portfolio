@@ -335,7 +335,13 @@ if ('IntersectionObserver' in window) {
 
     if (!reducedMotion && scrollTop < window.innerHeight * 1.2) {
       if (orbs) orbs.style.transform = `translate3d(0, ${(scrollTop * 0.14).toFixed(1)}px, 0)`;
-      if (portrait) portrait.style.transform = `translate3d(0, calc(-48% + ${(scrollTop * 0.08).toFixed(1)}px), 0)`;
+      if (portrait) {
+        if (window.innerWidth > 900) {
+          portrait.style.transform = `translate3d(0, calc(-48% + ${(scrollTop * 0.08).toFixed(1)}px), 0)`;
+        } else {
+          portrait.style.transform = '';
+        }
+      }
     }
     ticking = false;
   }
