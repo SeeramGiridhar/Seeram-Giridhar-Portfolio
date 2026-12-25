@@ -66,6 +66,13 @@ if (toggle && nav) {
   }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
 
   sections.forEach(sec => spy.observe(sec));
+
+  // Clear active nav highlight when back at the top hero
+  window.addEventListener('scroll', () => {
+    if (window.scrollY < 200) {
+      navLinks.forEach(link => link.classList.remove('active'));
+    }
+  }, { passive: true });
 })();
 
 // ─── ADVANCED INTERACTIVE TECHNICAL SKILLS SHOWCASE ───
@@ -719,19 +726,31 @@ if (toggle && nav) {
   const obs = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const el = entry.target;
-      el.classList.add('visible');
-      observer.unobserve(el);
-
-      if (el.classList.contains('nf-project-card')) {
-        const delayMs = parseFloat(el.style.transitionDelay) || 0;
-        setTimeout(() => {
-          el.style.transitionDelay = '';
-          el.classList.add('tilt-ready');
-        }, delayMs + 780);
-      }
+      revealEl(entry.target);
+      observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.06, rootMargin: '0px 0px 0px 0px' });
+
+  function revealEl(el) {
+    el.classList.add('visible');
+    if (el.classList.contains('nf-project-card') && !el.classList.contains('tilt-ready')) {
+      const delayMs = parseFloat(el.style.transitionDelay) || 0;
+      setTimeout(() => {
+        el.style.transitionDelay = '';
+        el.classList.add('tilt-ready');
+      }, delayMs + 780);
+    }
+  }
+
+  // Fallback: ensure bottom section (#contact) always reveals on fast jumps to bottom
+  window.addEventListener('scroll', () => {
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80) {
+      document.querySelectorAll('#contact .reveal, #contact .reveal-up').forEach(el => {
+        revealEl(el);
+        obs.unobserve(el);
+      });
+    }
+  }, { passive: true });
 
   targets.forEach(el => obs.observe(el));
 })();
