@@ -895,95 +895,146 @@ img { max-width: 100%; display: block; }
 }
 
 
-/* ─── HERO MOLECULE PARTICLE PORTRAIT ─── */
-.nf-hero-portrait {
-  position: absolute;
-  top: 50%;
-  right: 11%;
-  transform: translateY(-48%);
-  width: min(42vw, 430px);
-  height: min(42vw, 430px);
-  pointer-events: auto;
-  z-index: 1;
+/* ═══════════════════════════════════════════════════════════
+   PROFESSIONAL VISUAL EFFECTS, SCROLL FX & MOBILE POLISH
+   Clean consolidated layer — fixes z-index, duplicate media
+   queries, text-shadow bleed, education grid & 3D tilt lag.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── GLASSMORPHIC SCROLLED HEADER & ACTIVE NAV ─── */
+.nf-header.scrolled {
+  background: rgba(18, 18, 18, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
 }
 
-#molecule-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  filter: drop-shadow(0 0 28px rgba(229, 9, 20, 0.35));
+.nf-nav a.active {
+  color: var(--nf-white);
+}
+.nf-nav a.active::after {
+  left: 0;
+  right: 0;
+}
+
+/* ─── SCROLL PROGRESS BAR ─── */
+.nf-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #831010 0%, #e50914 55%, #ff5a60 100%);
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.75);
+  z-index: 10000;
+  pointer-events: none;
+  will-change: width;
+}
+
+/* ─── HERO LAYERING, ORBS & VIGNETTE ─── */
+.nf-billboard {
+  overflow: hidden;
+  padding-top: 84px;
+}
+
+.nf-billboard-gradient {
+  pointer-events: none;
+  z-index: 3;
 }
 
 .nf-billboard-content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
 }
 
-@media (max-width: 900px) {
-  .nf-hero-portrait {
-    top: auto;
-    bottom: 12px;
-    right: 50%;
-    transform: translateX(50%);
-    width: 260px;
-    height: 260px;
-    opacity: 0.45;
-    pointer-events: none;
-  }
-}
-
-
-/* ─── ANIMATED HERO ORBS & GRADIENT TITLE ─── */
 .nf-hero-orbs {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
 
 .nf-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.32;
+  filter: blur(75px);
+  opacity: 0.34;
   animation: nfOrbFloat 14s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .nf-orb-1 {
-  width: 360px;
-  height: 360px;
+  width: 380px;
+  height: 380px;
   background: radial-gradient(circle, #e50914 0%, transparent 70%);
-  top: 10%;
-  left: 8%;
+  top: 8%;
+  left: 6%;
 }
 
 .nf-orb-2 {
-  width: 420px;
-  height: 420px;
+  width: 460px;
+  height: 460px;
   background: radial-gradient(circle, #831010 0%, transparent 70%);
-  bottom: 5%;
-  right: 18%;
+  bottom: 2%;
+  right: 14%;
   animation-delay: -6s;
 }
 
 @keyframes nfOrbFloat {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(35px, -28px) scale(1.12); }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(38px, -30px, 0) scale(1.12); }
 }
 
+/* Subtle gradient title (removes conflicting blurry text-shadow) */
 .nf-billboard-title {
-  background: linear-gradient(120deg, #ffffff 30%, #ff4d55 65%, #ffffff 100%);
+  background: linear-gradient(120deg, #ffffff 25%, #ff5a60 55%, #ffffff 85%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 6px 24px rgba(229, 9, 20, 0.25));
+  animation: nfTitleShimmer 9s ease-in-out infinite alternate;
+}
+
+@keyframes nfTitleShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+/* Immediate staggered hero text entrance on page load */
+.nf-billboard-content .nf-maturity,
+.nf-billboard-content .nf-billboard-title,
+.nf-billboard-content .nf-typing-line,
+.nf-billboard-content .nf-billboard-synopsis,
+.nf-billboard-content .nf-billboard-meta,
+.nf-billboard-content .nf-billboard-actions {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: nfHeroEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.nf-billboard-content .nf-maturity { animation-delay: 0.08s; }
+.nf-billboard-content .nf-billboard-title { animation-delay: 0.2s; }
+.nf-billboard-content .nf-typing-line { animation-delay: 0.34s; }
+.nf-billboard-content .nf-billboard-synopsis { animation-delay: 0.46s; }
+.nf-billboard-content .nf-billboard-meta { animation-delay: 0.58s; }
+.nf-billboard-content .nf-billboard-actions { animation-delay: 0.7s; }
+
+@keyframes nfHeroEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ─── TYPING ANIMATION ─── */
 .nf-typing-line {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #e50914;
+  color: #ff2e39;
   letter-spacing: 0.5px;
   margin: -6px 0 14px;
   min-height: 1.6em;
@@ -1001,108 +1052,172 @@ img { max-width: 100%; display: block; }
   50% { opacity: 0; }
 }
 
+/* ─── DELAYED CINEMATIC MOLECULE PORTRAIT (2–3s ENTRANCE) ─── */
+.nf-hero-portrait {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  width: min(42vw, 430px);
+  height: min(42vw, 430px);
+  transform: translate3d(0, -48%, 0) scale(0.88);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(8px);
+}
+
+.nf-hero-portrait.entered {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, -48%, 0) scale(1);
+  pointer-events: auto;
+}
+
+.nf-hero-portrait.settled {
+  transition: none;
+}
+
+.nf-portrait-aura {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.32) 0%, rgba(131, 16, 16, 0.14) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+  transition: opacity 1.3s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-hero-portrait.entered .nf-portrait-aura {
+  opacity: 1;
+  transform: scale(1);
+  animation: nfAuraPulse 5s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes nfAuraPulse {
+  0% { opacity: 0.72; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1.06); }
+}
+
+#molecule-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 26px rgba(229, 9, 20, 0.38));
+}
+
+/* ─── LIVE PULSE DOT ON CURRENT BADGES ─── */
+.nf-edu-current .nf-tag-green {
+  position: relative;
+  padding-left: 18px;
+}
+.nf-edu-current .nf-tag-green::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nf-green);
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px var(--nf-green);
+  animation: nfPulseDot 2s ease-in-out infinite;
+}
+
+@keyframes nfPulseDot {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.45; transform: translateY(-50%) scale(1.35); }
+}
+
+/* ─── BALANCED INTERNSHIP & EDUCATION GRIDS ─── */
+#internship .nf-education-row {
+  grid-template-columns: 1fr;
+}
+
+#education .nf-education-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#internship .nf-edu-grade {
+  margin-bottom: 4px;
+  line-height: 1.55;
+  color: var(--nf-muted);
+}
+
+/* ─── PREMIUM CARD GLOW & 3D TILT ─── */
+.nf-about-card,
+.nf-skill-card,
+.nf-edu-card,
+.nf-contact-card {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.nf-about-card:hover,
+.nf-edu-card:hover {
+  border-color: rgba(229, 9, 20, 0.38);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(229, 9, 20, 0.1);
+}
+
+.nf-project-card {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.nf-project-card.tilt-ready {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease;
+}
+
+.nf-project-card.tilt-ready:hover {
+  border-color: rgba(229, 9, 20, 0.42);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 28px rgba(229, 9, 20, 0.12);
+}
+
+.nf-project-card .nf-project-poster-bg {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-project-card:hover .nf-project-poster-bg {
+  transform: scale(1.06);
+}
+
 /* ─── CUSTOM CURSOR GLOW (DESKTOP ONLY) ─── */
 .nf-cursor-glow {
   position: fixed;
   top: 0;
   left: 0;
-  width: 240px;
-  height: 240px;
+  width: 260px;
+  height: 260px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(229, 9, 20, 0.14) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.13) 0%, transparent 68%);
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-300px, -300px, 0) translate(-50%, -50%);
   z-index: 9999;
   transition: opacity 0.25s ease;
   opacity: 0;
+  will-change: transform;
 }
 
 @media (hover: none), (pointer: coarse) {
   .nf-cursor-glow { display: none; }
 }
 
-/* ─── 3D TILT PROJECT CARDS ─── */
-.nf-project-card {
-  transform-style: preserve-3d;
-  transition: transform 0.22s ease, box-shadow 0.25s ease;
-  will-change: transform;
-}
-
-/* ─── MOBILE HEADER OVERLAP & POLISH ─── */
-.nf-billboard {
-  overflow: hidden;
-}
-
-@media (max-width: 900px) {
-  .nf-hero-portrait {
-    position: relative;
-    top: auto;
-    bottom: auto;
-    right: auto;
-    transform: none;
-    width: 240px;
-    height: 240px;
-    margin: 0 auto 14px;
-    opacity: 0.92;
-    pointer-events: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .nf-billboard {
-    padding-top: 96px;
-    padding-bottom: 40px;
-  }
-  .nf-billboard-meta {
-    flex-direction: column;
-    gap: 6px;
-    align-items: center;
-  }
-  .nf-billboard-meta .nf-dot {
-    display: none;
-  }
-  .nf-billboard-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-  .nf-billboard-actions .nf-btn-white,
-  .nf-billboard-actions .nf-btn-gray {
-    width: 100%;
-    justify-content: center;
-  }
-  .nf-billboard-actions .nf-btn-circle {
-    width: 44px;
-    height: 44px;
-  }
-  .nf-project-footer .nf-text-link,
-  .nf-footer-links a,
-  .nf-footer-top {
-    display: inline-block;
-    padding: 8px 6px;
-  }
-}
-
-
-/* ─── SCROLL-TRIGGERED ANIMATIONS & PROGRESS BAR ─── */
-html {
-  scroll-behavior: smooth;
-}
-
-.nf-scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
-  background: linear-gradient(90deg, #831010 0%, #e50914 60%, #ff4d55 100%);
-  box-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
-  z-index: 10000;
-  pointer-events: none;
-  transition: width 0.08s linear;
-}
-
+/* ─── SCROLL-TRIGGERED REVEALS (SMOOTH 750ms) ─── */
+.reveal,
 .reveal-up,
 .reveal-left,
 .reveal-right,
@@ -1114,80 +1229,59 @@ html {
   will-change: opacity, transform;
 }
 
+.reveal,
 .reveal-up { transform: translateY(28px); }
 .reveal-left { transform: translateX(-32px); }
 .reveal-right { transform: translateX(32px); }
-.reveal-zoom { transform: scale(0.95) translateY(18px); }
+.reveal-zoom { transform: scale(0.95) translateY(20px); }
 
+.reveal.visible,
 .reveal-up.visible,
 .reveal-left.visible,
 .reveal-right.visible,
 .reveal-zoom.visible {
   opacity: 1;
-  transform: translate(0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-.nf-project-card .nf-project-poster-bg {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+/* Section heading subtle red accent underline reveal */
+.nf-row-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+.nf-row-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--nf-red), transparent);
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.nf-row-title.visible::after {
+  width: 100%;
 }
 
-.nf-project-card:hover .nf-project-poster-bg {
-  transform: scale(1.06);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal-up,
-  .reveal-left,
-  .reveal-right,
-  .reveal-zoom {
-    opacity: 1;
-    transform: none;
-    transition: none;
+/* ─── TABLET RESPONSIVE (<= 1024px) ─── */
+@media (max-width: 1024px) {
+  #education .nf-education-row {
+    grid-template-columns: 1fr 1fr;
   }
-  .nf-scroll-progress { display: none; }
+  .nf-hero-portrait {
+    right: 4%;
+    width: min(38vw, 340px);
+    height: min(38vw, 340px);
+  }
 }
 
-
-/* ─── FLOATING AUDIO TOGGLE BUTTON ─── */
-.nf-audio-btn {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 9998;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid rgba(229, 9, 20, 0.55);
-  background: rgba(20, 20, 20, 0.88);
-  color: #fff;
-  font-size: 19px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.nf-audio-btn:hover {
-  transform: scale(1.08);
-  border-color: #e50914;
-  box-shadow: 0 0 16px rgba(229, 9, 20, 0.45);
-}
-
-.nf-audio-btn.playing {
-  border-color: #e50914;
-  box-shadow: 0 0 18px rgba(229, 9, 20, 0.6);
-}
-
-
-/* ─── MOBILE-FIRST POLISH PASS (<= 768px) ─── */
-@media (max-width: 768px) {
+/* ─── MOBILE LAYOUT (<= 900px) ─── */
+@media (max-width: 900px) {
   .nf-billboard {
     min-height: auto;
-    padding: 86px 18px 36px;
+    padding: 84px 18px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1195,14 +1289,43 @@ html {
   }
 
   .nf-hero-portrait {
+    position: relative;
     order: -1;
-    width: 190px;
-    height: 190px;
-    margin: 26px auto 12px;
+    top: auto;
+    bottom: auto;
+    right: auto;
+    width: 210px;
+    height: 210px;
+    margin: 12px auto 14px;
+    transform: scale(0.88);
+    pointer-events: none;
+  }
+
+  .nf-hero-portrait.entered {
+    transform: scale(1);
+  }
+
+  .nf-billboard-content {
+    width: 100%;
+    padding-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nf-billboard-meta {
+    justify-content: center;
+  }
+}
+
+/* ─── MOBILE POLISH (<= 768px) ─── */
+@media (max-width: 768px) {
+  #education .nf-education-row {
+    grid-template-columns: 1fr;
   }
 
   .nf-billboard-title {
-    font-size: clamp(2.5rem, 12vw, 3.6rem);
+    font-size: clamp(2.6rem, 12vw, 3.8rem);
     line-height: 0.96;
     margin-bottom: 10px;
   }
@@ -1214,17 +1337,17 @@ html {
 
   .nf-billboard-synopsis {
     font-size: 0.94rem;
-    line-height: 1.5;
+    line-height: 1.52;
     max-width: 34ch;
     margin: 0 auto 14px;
   }
 
   .nf-row-section {
-    padding: 36px 0;
+    padding: 36px 0 26px;
   }
 
   .nf-row-title {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     margin-bottom: 16px;
   }
 
@@ -1236,28 +1359,40 @@ html {
     padding: 18px;
   }
 
-  /* Skills carousel: auto height + smooth snap */
+  /* Disable horizontal slide shift on narrow screens to prevent edge jitter */
+  .reveal-left,
+  .reveal-right {
+    transform: translateY(24px);
+  }
+
+  /* Skills carousel: auto height + smooth snap + visible hints */
   .nf-carousel-track {
     scroll-snap-type: x mandatory;
     gap: 12px;
-    padding-bottom: 8px;
+    padding: 6px 2px 14px;
   }
 
   .nf-skill-card {
-    min-width: 225px;
+    flex: 0 0 230px;
     height: auto;
-    min-height: 175px;
+    min-height: 170px;
     padding: 18px;
     scroll-snap-align: start;
   }
 
-  /* Project cards: compact posters & crisp spacing */
+  .nf-carousel-btn {
+    display: none;
+  }
+
+  /* Project cards: compact & crisp */
   .nf-projects-grid {
     gap: 18px;
   }
 
   .nf-project-poster {
-    min-height: 165px;
+    aspect-ratio: 16 / 9;
+    max-height: 175px;
+    width: 100%;
   }
 
   .nf-project-detail {
@@ -1267,7 +1402,7 @@ html {
   .nf-project-case-grid,
   .nf-project-case-grid.nf-case-two {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .nf-project-footer {
@@ -1276,26 +1411,113 @@ html {
     gap: 12px;
   }
 
+  .nf-project-footer .nf-text-link,
+  .nf-footer-links a,
+  .nf-footer-top {
+    display: inline-block;
+    padding: 8px 6px;
+  }
+
   /* Contact & footer readability */
   .nf-contact-card {
-    padding: 20px 16px;
+    padding: 22px 16px;
     gap: 18px;
   }
 
   .nf-contact-row strong {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
+    white-space: normal;
     overflow-wrap: anywhere;
   }
 
   .nf-footer-inner {
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     text-align: center;
   }
 
   .nf-footer-links {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 14px;
+    gap: 4px 12px;
   }
+}
+
+/* ─── SMALL PHONES (<= 600px) — single clean button rule ─── */
+@media (max-width: 600px) {
+  .nf-billboard-meta {
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+  .nf-billboard-meta .nf-dot {
+    display: none;
+  }
+
+  .nf-billboard-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .nf-billboard-actions .nf-btn-white,
+  .nf-billboard-actions .nf-btn-gray {
+    width: 100%;
+    justify-content: center;
+  }
+  .nf-billboard-actions .nf-btn-circle {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+}
+
+/* ─── REDUCED MOTION ACCESSIBILITY ─── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nf-orb,
+  .nf-billboard-title,
+  .nf-caret,
+  .nf-portrait-aura,
+  .nf-edu-current .nf-tag-green::before {
+    animation: none !important;
+  }
+  .nf-billboard-content .nf-maturity,
+  .nf-billboard-content .nf-billboard-title,
+  .nf-billboard-content .nf-typing-line,
+  .nf-billboard-content .nf-billboard-synopsis,
+  .nf-billboard-content .nf-billboard-meta,
+  .nf-billboard-content .nf-billboard-actions {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .nf-hero-portrait {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: translate3d(0, -48%, 0) scale(1) !important;
+    transition: none !important;
+  }
+  @media (max-width: 900px) {
+    .nf-hero-portrait {
+      transform: none !important;
+    }
+  }
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .nf-row-title::after {
+    width: 100%;
+    transition: none;
+  }
+  .nf-scroll-progress { display: none; }
 }

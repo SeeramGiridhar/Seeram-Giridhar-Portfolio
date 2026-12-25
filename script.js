@@ -1,22 +1,21 @@
 /* ═══════════════════════════════════════════════════════════
-   Netflix-Style Portfolio — JavaScript
-   Handles: header scroll effect, mobile nav, reveal on scroll,
-   and horizontal carousel navigation
+   Netflix-Style Portfolio — JavaScript (Polished Edition)
+   Handles: glass header, active nav spy, mobile nav,
+   delayed 2.2s cinematic molecule portrait (swirl + hover),
+   typing role cycle, cursor glow, 3D tilt, scroll progress,
+   hero parallax, staggered reveals, skill bars & autoplay audio
    ═══════════════════════════════════════════════════════════ */
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
 // ─── HEADER SCROLL EFFECT ───
 const header = document.querySelector('.nf-header');
-let lastScrollY = 0;
-
-function onScroll() {
-  const y = window.scrollY;
-  if (header) {
-    header.classList.toggle('scrolled', y > 40);
-  }
-  lastScrollY = y;
+function onHeaderScroll() {
+  if (header) header.classList.toggle('scrolled', window.scrollY > 40);
 }
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+window.addEventListener('scroll', onHeaderScroll, { passive: true });
+onHeaderScroll();
 
 // ─── MOBILE NAV TOGGLE ───
 const toggle = document.querySelector('.menu-toggle');
@@ -36,42 +35,52 @@ if (toggle && nav) {
       toggle.setAttribute('aria-label', 'Open navigation');
     });
   });
+
+  // Close mobile nav when clicking outside
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+    }
+  });
 }
 
-// ─── REVEAL ON SCROLL (Intersection Observer) ───
-const revealItems = document.querySelectorAll('.reveal');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ─── ACTIVE NAV LINK SPY ───
+(function initActiveNavSpy() {
+  if (!('IntersectionObserver' in window)) return;
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nf-nav a[href^="#"]');
+  if (!sections.length || !navLinks.length) return;
 
-if (!reducedMotion && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries, obs) => {
+  const spy = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        obs.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  revealItems.forEach(item => observer.observe(item));
-} else {
-  revealItems.forEach(item => item.classList.add('visible'));
-}
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(sec => spy.observe(sec));
+})();
 
 // ─── CAROUSEL NAVIGATION ───
 document.querySelectorAll('.nf-carousel-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const carousel = btn.closest('.nf-carousel');
-    const track = carousel.querySelector('.nf-carousel-track');
+    const track = carousel && carousel.querySelector('.nf-carousel-track');
     if (!track) return;
-    const dir = parseInt(btn.dataset.dir, 10);
-    const scrollAmount = track.clientWidth * 0.7;
-    track.scrollBy({ left: dir * scrollAmount, behavior: 'smooth' });
+    const dir = parseInt(btn.dataset.dir, 10) || 1;
+    track.scrollBy({ left: dir * track.clientWidth * 0.7, behavior: 'smooth' });
   });
 });
 
 // ─── SKILL BAR ANIMATION ───
 const skillBars = document.querySelectorAll('.nf-skill-fill');
-if ('IntersectionObserver' in window) {
-  const barObserver = new IntersectionObserver((entries) => {
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  const barObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const target = entry.target;
@@ -82,24 +91,25 @@ if ('IntersectionObserver' in window) {
             target.style.width = width;
           });
         });
-        barObserver.unobserve(target);
+        obs.unobserve(target);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.4 });
   skillBars.forEach(bar => barObserver.observe(bar));
 }
 
-
-// ─── HERO MOLECULE / PARTICLE PORTRAIT ───
+// ─── DELAYED CINEMATIC MOLECULE / PARTICLE PORTRAIT (2.2s DELAY) ───
 (function initMoleculePortrait() {
+  const container = document.querySelector('.nf-hero-portrait');
   const canvas = document.getElementById('molecule-canvas');
-  if (!canvas) return;
+  if (!canvas || !container) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const size = 420;
   canvas.width = size;
   canvas.height = size;
+  const ENTRANCE_DELAY_MS = 2200; // 2.2s cinematic delay before forming
 
   const img = new Image();
   img.src = 'profile.jpg';
@@ -110,7 +120,6 @@ if ('IntersectionObserver' in window) {
     off.height = size;
     const octx = off.getContext('2d');
 
-    // Circular mask crop (center square)
     const minSide = Math.min(img.width, img.height);
     const sx = (img.width - minSide) / 2;
     const sy = (img.height - minSide) / 2;
@@ -130,65 +139,56 @@ if ('IntersectionObserver' in window) {
     for (let y = 0; y < size; y += gap) {
       for (let x = 0; x < size; x += gap) {
         const i = (y * size + x) * 4;
-        const a = data[i + 3];
-        if (a < 120) continue;
+        if (data[i + 3] < 120) continue;
 
         const r = data[i];
         const g = data[i + 1];
         const b = data[i + 2];
         const brightness = (r + g + b) / 3;
         if (brightness < 22) continue;
-        // Skip pure white background so only the face & suit form on the dark hero
         if (r > 240 && g > 240 && b > 240) continue;
 
-        const radius = brightness > 180 ? 2.1 : brightness > 110 ? 1.7 : 1.3;
-        const angle = Math.random() * Math.PI * 2;
-        const dist = size * (0.65 + Math.random() * 0.85);
+        const radius = brightness > 180 ? 2.15 : brightness > 110 ? 1.7 : 1.3;
 
-        // Netflix cinematic crimson-to-white tint based on brightness
+        // Swirl start angle offset from target pixel angle for cinematic vortex reveal
+        const baseAngle = Math.atan2(y - size / 2, x - size / 2);
+        const swirlAngle = baseAngle + (Math.random() * 0.9 + 0.65);
+        const dist = size * (0.68 + Math.random() * 0.95);
+
+        // Netflix cinematic crimson-to-white palette
         const t = brightness / 255;
         let pr, pg, pb, pa;
         if (t < 0.45) {
-          // Deep shadows: dark crimson -> Netflix red
           const k = t / 0.45;
           pr = Math.round(130 + 99 * k);
           pg = Math.round(10 + 10 * k);
           pb = Math.round(12 + 12 * k);
-          pa = 0.55 + 0.3 * k;
+          pa = 0.58 + 0.3 * k;
         } else {
-          // Highlights: Netflix red -> warm white
           const k = (t - 0.45) / 0.55;
           pr = Math.round(229 + 26 * k);
           pg = Math.round(20 + 215 * k);
           pb = Math.round(24 + 211 * k);
-          pa = 0.8 + 0.2 * k;
+          pa = 0.82 + 0.18 * k;
         }
 
         particles.push({
           tx: x,
           ty: y,
-          x: size / 2 + Math.cos(angle) * dist,
-          y: size / 2 + Math.sin(angle) * dist,
+          x: size / 2 + Math.cos(swirlAngle) * dist,
+          y: size / 2 + Math.sin(swirlAngle) * dist,
           vx: 0,
           vy: 0,
           r: radius,
+          phase: Math.random() * Math.PI * 2,
           color: `rgba(${pr}, ${pg}, ${pb}, ${pa.toFixed(2)})`
         });
       }
     }
 
-    const mouse = { x: -9999, y: -9999, radius: 55 };
-    canvas.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = ((e.clientX - rect.left) / rect.width) * size;
-      mouse.y = ((e.clientY - rect.top) / rect.height) * size;
-    });
-    canvas.addEventListener('mouseleave', () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
-
+    // Immediate static render for reduced-motion users
     if (reducedMotion) {
+      container.classList.add('entered');
       ctx.clearRect(0, 0, size, size);
       for (const p of particles) {
         ctx.fillStyle = p.color;
@@ -199,29 +199,61 @@ if ('IntersectionObserver' in window) {
       return;
     }
 
-    function animate() {
+    const mouse = { x: -9999, y: -9999, radius: 60 };
+    if (!isTouchDevice) {
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * size;
+        mouse.y = ((e.clientY - rect.top) / rect.height) * size;
+      }, { passive: true });
+      canvas.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+    }
+
+    let animStart = 0;
+    let running = true;
+
+    function animate(now) {
+      if (!running) return;
+      if (!animStart) animStart = now;
+      const elapsed = (now - animStart) * 0.001; // seconds since entrance
+
+      // Smooth ramp spring stiffness so vortex pulls in gracefully over ~1.8s
+      const ramp = Math.min(1, elapsed / 1.4);
+      const spring = 0.018 + 0.036 * ramp * ramp;
+      const damping = 0.8 + 0.04 * ramp;
+
       ctx.clearRect(0, 0, size, size);
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Spring back to face pixel
-        const dx = p.tx - p.x;
-        const dy = p.ty - p.y;
-        p.vx += dx * 0.045;
-        p.vy += dy * 0.045;
+        // Subtle organic idle shimmer once settled
+        const drift = ramp > 0.85 ? 0.45 : 0;
+        const targetX = p.tx + Math.sin(elapsed * 1.3 + p.phase) * drift;
+        const targetY = p.ty + Math.cos(elapsed * 1.1 + p.phase) * drift;
 
-        // Mouse repel interaction
-        const mdx = p.x - mouse.x;
-        const mdy = p.y - mouse.y;
-        const mdist = Math.hypot(mdx, mdy);
-        if (mdist < mouse.radius && mdist > 0.1) {
-          const force = (mouse.radius - mdist) / mouse.radius;
-          p.vx += (mdx / mdist) * force * 4.5;
-          p.vy += (mdy / mdist) * force * 4.5;
+        const dx = targetX - p.x;
+        const dy = targetY - p.y;
+        p.vx += dx * spring;
+        p.vy += dy * spring;
+
+        // Desktop cursor repel interaction
+        if (!isTouchDevice) {
+          const mdx = p.x - mouse.x;
+          const mdy = p.y - mouse.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < mouse.radius && mdist > 0.1) {
+            const force = (mouse.radius - mdist) / mouse.radius;
+            p.vx += (mdx / mdist) * force * 5;
+            p.vy += (mdy / mdist) * force * 5;
+          }
         }
 
-        p.vx *= 0.82;
-        p.vy *= 0.82;
+        p.vx *= damping;
+        p.vy *= damping;
         p.x += p.vx;
         p.y += p.vy;
 
@@ -233,10 +265,26 @@ if ('IntersectionObserver' in window) {
       requestAnimationFrame(animate);
     }
 
-    animate();
+    // Pause canvas loop when tab is hidden to save battery/CPU
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        running = false;
+      } else if (!running && container.classList.contains('entered')) {
+        running = true;
+        requestAnimationFrame(animate);
+      }
+    });
+
+    // Wait 2.2s after load before triggering the visual reveal + swirl formation
+    setTimeout(() => {
+      container.classList.add('entered');
+      requestAnimationFrame(animate);
+      setTimeout(() => {
+        container.classList.add('settled');
+      }, 1250);
+    }, ENTRANCE_DELAY_MS);
   };
 })();
-
 
 // ─── HERO TYPING ANIMATION ───
 (function initTyping() {
@@ -244,8 +292,8 @@ if ('IntersectionObserver' in window) {
   if (!el || reducedMotion) return;
   const roles = ['Full Stack Developer', 'Backend Developer', 'AI Enthusiast'];
   let roleIdx = 0;
-  let charIdx = 0;
-  let deleting = false;
+  let charIdx = roles[0].length;
+  let deleting = true;
 
   function tick() {
     const current = roles[roleIdx];
@@ -254,38 +302,45 @@ if ('IntersectionObserver' in window) {
       charIdx++;
       if (charIdx === current.length) {
         deleting = true;
-        setTimeout(tick, 1500);
+        setTimeout(tick, 1800);
         return;
       }
-      setTimeout(tick, 75);
+      setTimeout(tick, 70);
     } else {
       el.textContent = current.slice(0, charIdx - 1);
       charIdx--;
       if (charIdx === 0) {
         deleting = false;
         roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tick, 350);
+        setTimeout(tick, 320);
         return;
       }
-      setTimeout(tick, 45);
+      setTimeout(tick, 42);
     }
   }
-  tick();
+  setTimeout(tick, 1900);
 })();
 
-// ─── CUSTOM CURSOR GLOW (DESKTOP) ───
+// ─── CUSTOM CURSOR GLOW (DESKTOP ONLY) ───
 (function initCursorGlow() {
-  if (reducedMotion || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  if (reducedMotion || isTouchDevice) return;
   const glow = document.createElement('div');
   glow.className = 'nf-cursor-glow';
   document.body.appendChild(glow);
 
   let mx = -300, my = -300, gx = -300, gy = -300;
+  let active = false;
+
   window.addEventListener('mousemove', (e) => {
     mx = e.clientX;
     my = e.clientY;
     glow.style.opacity = '1';
+    if (!active) {
+      active = true;
+      requestAnimationFrame(loop);
+    }
   }, { passive: true });
+
   document.addEventListener('mouseleave', () => {
     glow.style.opacity = '0';
   });
@@ -294,29 +349,32 @@ if ('IntersectionObserver' in window) {
     gx += (mx - gx) * 0.14;
     gy += (my - gy) * 0.14;
     glow.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
+    if (Math.abs(mx - gx) > 0.2 || Math.abs(my - gy) > 0.2) {
+      requestAnimationFrame(loop);
+    } else {
+      active = false;
+    }
   }
-  loop();
 })();
 
-// ─── 3D TILT EFFECT ON PROJECT CARDS ───
+// ─── 3D TILT EFFECT ON PROJECT CARDS (DESKTOP) ───
 (function initTiltCards() {
-  if (reducedMotion || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  if (reducedMotion || isTouchDevice) return;
   document.querySelectorAll('.nf-project-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
+      if (!card.classList.contains('tilt-ready')) return;
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
-    });
+    }, { passive: true });
     card.addEventListener('mouseleave', () => {
       card.style.transform = '';
     });
   });
 })();
 
-
-// ─── SCROLL PROGRESS BAR + PARALLAX ───
+// ─── SCROLL PROGRESS BAR + PARALLAX (DESKTOP SAFE) ───
 (function initScrollFX() {
   const bar = document.createElement('div');
   bar.className = 'nf-scroll-progress';
@@ -333,12 +391,13 @@ if ('IntersectionObserver' in window) {
     const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
     bar.style.width = `${pct.toFixed(2)}%`;
 
-    if (!reducedMotion && scrollTop < window.innerHeight * 1.2) {
-      if (orbs) orbs.style.transform = `translate3d(0, ${(scrollTop * 0.14).toFixed(1)}px, 0)`;
+    if (!reducedMotion && scrollTop < window.innerHeight * 1.25) {
+      if (orbs) orbs.style.transform = scrollTop > 0 ? `translate3d(0, ${(scrollTop * 0.16).toFixed(1)}px, 0)` : '';
       if (portrait) {
-        if (window.innerWidth > 900) {
-          portrait.style.transform = `translate3d(0, calc(-48% + ${(scrollTop * 0.08).toFixed(1)}px), 0)`;
+        if (window.innerWidth > 900 && scrollTop > 0 && portrait.classList.contains('entered')) {
+          portrait.style.transform = `translate3d(0, calc(-48% + ${(scrollTop * 0.08).toFixed(1)}px), 0) scale(1)`;
         } else {
+          // Keep CSS entrance transform intact at scrollY=0 and never apply -48% on mobile
           portrait.style.transform = '';
         }
       }
@@ -352,46 +411,57 @@ if ('IntersectionObserver' in window) {
       requestAnimationFrame(updateScroll);
     }
   }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (portrait && window.innerWidth <= 900) portrait.style.transform = '';
+  }, { passive: true });
   updateScroll();
 })();
 
 // ─── STAGGERED & DIRECTIONAL SCROLL REVEALS ───
 (function initDirectionalReveals() {
-  const aboutCards = document.querySelectorAll('.nf-about-card');
-  aboutCards.forEach((card, i) => {
+  document.querySelectorAll('.nf-about-card').forEach((card, i) => {
     card.classList.add(i % 2 === 0 ? 'reveal-left' : 'reveal-right');
     card.style.transitionDelay = `${i * 90}ms`;
   });
 
-  const skillCards = document.querySelectorAll('.nf-skill-card');
-  skillCards.forEach((card, i) => {
+  document.querySelectorAll('.nf-skill-card').forEach((card, i) => {
     card.classList.add('reveal-up');
-    card.style.transitionDelay = `${i * 80}ms`;
+    card.style.transitionDelay = `${i * 75}ms`;
   });
 
-  const projectCards = document.querySelectorAll('.nf-project-card');
-  projectCards.forEach((card, i) => {
+  document.querySelectorAll('.nf-project-card').forEach((card, i) => {
     card.classList.add('reveal-zoom');
     card.style.transitionDelay = `${i * 120}ms`;
   });
 
-  const eduCards = document.querySelectorAll('.nf-edu-card');
-  eduCards.forEach((card, i) => {
+  document.querySelectorAll('.nf-edu-card').forEach((card, i) => {
     card.classList.add('reveal-up');
     card.style.transitionDelay = `${i * 90}ms`;
   });
 
-  const targets = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-zoom');
+  const targets = document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-zoom');
   if (reducedMotion || !('IntersectionObserver' in window)) {
-    targets.forEach(el => el.classList.add('visible'));
+    targets.forEach(el => {
+      el.classList.add('visible');
+      if (el.classList.contains('nf-project-card')) el.classList.add('tilt-ready');
+    });
     return;
   }
 
   const obs = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('visible');
+      observer.unobserve(el);
+
+      // Clear reveal delay on project cards once revealed so 3D tilt responds instantaneously
+      if (el.classList.contains('nf-project-card')) {
+        const delayMs = parseFloat(el.style.transitionDelay) || 0;
+        setTimeout(() => {
+          el.style.transitionDelay = '';
+          el.classList.add('tilt-ready');
+        }, delayMs + 780);
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
@@ -399,8 +469,7 @@ if ('IntersectionObserver' in window) {
   targets.forEach(el => obs.observe(el));
 })();
 
-
-// ─── BACKGROUND AUDIO AUTOPLAY (NO ICON) ───
+// ─── BACKGROUND AUDIO AUTOPLAY FROM 0:38 (NO ICON) ───
 (function initAudioAutoplay() {
   const audio = document.getElementById('bg-audio');
   if (!audio) return;
@@ -411,7 +480,7 @@ if ('IntersectionObserver' in window) {
 
   function seekToStart() {
     if (initializedStart) return;
-    if (audio.readyState >= 1) {
+    if (audio.readyState >= 1 && (!audio.duration || audio.duration > START_TIME)) {
       try {
         audio.currentTime = START_TIME;
         initializedStart = true;
@@ -419,25 +488,26 @@ if ('IntersectionObserver' in window) {
     }
   }
 
-  audio.addEventListener('loadedmetadata', seekToStart, { once: true });
+  audio.addEventListener('loadedmetadata', seekToStart);
+  audio.addEventListener('canplay', seekToStart, { once: true });
+
+  audio.addEventListener('ended', () => {
+    try {
+      audio.currentTime = START_TIME;
+      audio.play().catch(() => {});
+    } catch {}
+  });
 
   async function startAudio() {
     try {
       seekToStart();
       await audio.play();
-      if (!initializedStart) {
-        seekToStart();
-      }
+      if (!initializedStart) seekToStart();
       return true;
     } catch {
       return false;
     }
   }
-
-  audio.addEventListener('ended', () => {
-    audio.currentTime = START_TIME;
-    audio.play().catch(() => {});
-  });
 
   startAudio().then((ok) => {
     if (ok) return;
@@ -445,9 +515,9 @@ if ('IntersectionObserver' in window) {
     const unlock = async () => {
       const played = await startAudio();
       if (played) {
-        events.forEach((ev) => document.removeEventListener(ev, unlock));
+        events.forEach(ev => document.removeEventListener(ev, unlock));
       }
     };
-    events.forEach((ev) => document.addEventListener(ev, unlock, { passive: true }));
+    events.forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
   });
 })();
