@@ -1869,3 +1869,146 @@ main section[id] {
     border-bottom: none;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   v22 CINEMATIC SUITE: INTRO CURTAIN, FILM GRAIN & VIGNETTE,
+   ALL-CARD SPOTLIGHT GLOW & MAGNETIC HERO BUTTONS
+   ═══════════════════════════════════════════════════════════ */
+
+/* 1. Netflix-style Cinematic Intro Curtain (1.15s) */
+.nf-intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: radial-gradient(circle at center, #1b0507 0%, #090909 68%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-intro-curtain.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.nf-intro-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.nf-intro-sg {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: clamp(4.2rem, 12vw, 6.5rem);
+  letter-spacing: 0.14em;
+  color: #e50914;
+  line-height: 1;
+  text-shadow: 0 0 36px rgba(229, 9, 20, 0.65);
+  animation: nfIntroPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nf-intro-line {
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #e50914, #fff, #e50914, transparent);
+  box-shadow: 0 0 18px rgba(229, 9, 20, 0.85);
+  animation: nfIntroSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+@keyframes nfIntroPop {
+  0% { opacity: 0; transform: scale(0.82); letter-spacing: 0.28em; }
+  55% { opacity: 1; transform: scale(1.04); letter-spacing: 0.14em; }
+  100% { opacity: 1; transform: scale(1); letter-spacing: 0.14em; }
+}
+
+@keyframes nfIntroSweep {
+  to { width: min(220px, 55vw); }
+}
+
+/* 4. Subtle Film Grain & Cinematic Edge Vignette */
+.nf-cinema-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+.nf-cinema-vignette::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* 2. Mouse Spotlight Glow across ALL Cards (Desktop) */
+.nf-about-card,
+.nf-edu-card,
+.nf-project-card,
+.nf-contact-card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+}
+
+.nf-about-card::after,
+.nf-edu-card::after,
+.nf-project-card::after,
+.nf-contact-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(229, 9, 20, 0.12), transparent 65%);
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.nf-about-card:hover::after,
+.nf-edu-card:hover::after,
+.nf-project-card:hover::after,
+.nf-contact-card:hover::after {
+  opacity: 1;
+}
+
+/* Keep interactive links/buttons above spotlight overlay without overriding absolute accents */
+.nf-about-card > *,
+.nf-edu-card > *:not(.nf-edu-accent),
+.nf-project-card > *,
+.nf-contact-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* 3. Magnetic Button smooth return */
+.nf-billboard-actions .nf-btn {
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nf-about-card::after,
+  .nf-edu-card::after,
+  .nf-project-card::after,
+  .nf-contact-card::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-intro-curtain,
+  .nf-cinema-vignette::after {
+    display: none !important;
+  }
+}

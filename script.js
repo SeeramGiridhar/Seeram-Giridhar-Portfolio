@@ -497,8 +497,8 @@ if (toggle && nav) {
       return;
     }
 
-    // Launch full-screen particle storm immediately on load
-    requestAnimationFrame(() => runFullScreenGather());
+    // Launch full-screen particle storm right as the SG intro curtain opens
+    setTimeout(() => requestAnimationFrame(() => runFullScreenGather()), 850);
 
     // Re-trigger full-screen transformation whenever user scrolls back to top from below!
     window.addEventListener('scroll', () => {
@@ -835,4 +835,92 @@ if (toggle && nav) {
   window.__startPortfolioAudio = startAudio;
   // Always keep earliest-gesture fallback ready in case browser blocks initial autoplay
   bindUnlock();
+})();
+
+
+// ─── v22 CINEMATIC SUITE ───
+
+// 1. Netflix-style Intro Curtain (1.05s hold -> smooth fade out)
+(function initIntroCurtain() {
+  const curtain = document.getElementById('intro-curtain');
+  if (!curtain) return;
+  if (reducedMotion) {
+    curtain.remove();
+    return;
+  }
+  setTimeout(() => {
+    curtain.classList.add('done');
+    setTimeout(() => curtain.remove(), 650);
+  }, 1050);
+})();
+
+// 2. Cursor Spotlight Glow on ALL Cards (Desktop only)
+(function initAllCardSpotlights() {
+  if (reducedMotion || isTouchDevice) return;
+  const selector = '.nf-about-card, .nf-edu-card, .nf-project-card, .nf-contact-card';
+  document.querySelectorAll(selector).forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      card.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    }, { passive: true });
+  });
+})();
+
+// 3. Magnetic Hover Pull on Hero Buttons (Desktop only)
+(function initMagneticButtons() {
+  if (reducedMotion || isTouchDevice) return;
+  document.querySelectorAll('.nf-billboard-actions .nf-btn').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+      const cx = Math.max(-6, Math.min(6, dx));
+      const cy = Math.max(-6, Math.min(6, dy));
+      btn.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    }, { passive: true });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+})();
+
+// 5. Scroll-Linked Stats Count-Up (7.38 /10, 69.38%, 9.2 /10, 2)
+(function initStatsCountUp() {
+  const stats = document.querySelectorAll('.nf-about-stat strong');
+  if (!stats.length || reducedMotion || !('IntersectionObserver' in window)) return;
+
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+
+      const textNode = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+      if (!textNode) return;
+      const raw = textNode.textContent.trim();
+      const match = raw.match(/^([\d.]+)(.*)$/);
+      if (!match) return;
+
+      const target = parseFloat(match[1]);
+      const suffix = match[2] || '';
+      const decimals = (match[1].split('.')[1] || '').length;
+      const dur = 1150;
+      const start = performance.now();
+
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        textNode.textContent = (target * eased).toFixed(decimals) + suffix;
+        if (p < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          textNode.textContent = raw;
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+
+  stats.forEach(s => obs.observe(s));
 })();
