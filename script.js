@@ -392,3 +392,35 @@ if ('IntersectionObserver' in window) {
 
   targets.forEach(el => obs.observe(el));
 })();
+
+
+// ─── BACKGROUND AUDIO TOGGLE (OFF BY DEFAULT) ───
+(function initAudioToggle() {
+  const audio = document.getElementById('bg-audio');
+  const btn = document.getElementById('audio-toggle');
+  if (!audio || !btn) return;
+  const icon = btn.querySelector('.nf-audio-icon');
+  audio.volume = 0.35;
+
+  btn.addEventListener('click', async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        btn.classList.add('playing');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.setAttribute('aria-label', 'Pause background music');
+        btn.setAttribute('title', 'Pause background music');
+        if (icon) icon.textContent = '🔊';
+      } catch (err) {
+        console.warn('Audio playback failed:', err);
+      }
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Play background music');
+      btn.setAttribute('title', 'Play background music');
+      if (icon) icon.textContent = '🔇';
+    }
+  });
+})();
