@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/sitemap.xml
