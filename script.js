@@ -404,34 +404,54 @@ if ('IntersectionObserver' in window) {
   audio.volume = 0.35;
   let initializedStart = false;
 
+  function setPlayingUI(isPlaying) {
+    btn.classList.toggle('playing', isPlaying);
+    btn.setAttribute('aria-pressed', String(isPlaying));
+    btn.setAttribute('aria-label', isPlaying ? 'Pause background music' : 'Play background music');
+    btn.setAttribute('title', isPlaying ? 'Pause background music' : 'Play background music');
+    if (icon) icon.textContent = isPlaying ? '🔊' : '🔇';
+  }
+
+  async function startAudio() {
+    try {
+      if (!initializedStart) {
+        audio.currentTime = START_TIME;
+        initializedStart = true;
+      }
+      await audio.play();
+      setPlayingUI(true);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   audio.addEventListener('ended', () => {
     audio.currentTime = START_TIME;
     audio.play().catch(() => {});
   });
 
-  btn.addEventListener('click', async () => {
+  // Try autoplay on load; if blocked by browser, start on first user gesture
+  startAudio().then((ok) => {
+    if (ok) return;
+    const unlock = () => {
+      startAudio();
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+    document.addEventListener('click', unlock, { once: true });
+    document.addEventListener('touchstart', unlock, { once: true });
+    document.addEventListener('keydown', unlock, { once: true });
+  });
+
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation();
     if (audio.paused) {
-      try {
-        if (!initializedStart) {
-          audio.currentTime = START_TIME;
-          initializedStart = true;
-        }
-        await audio.play();
-        btn.classList.add('playing');
-        btn.setAttribute('aria-pressed', 'true');
-        btn.setAttribute('aria-label', 'Pause background music');
-        btn.setAttribute('title', 'Pause background music');
-        if (icon) icon.textContent = '🔊';
-      } catch (err) {
-        console.warn('Audio playback failed:', err);
-      }
+      await startAudio();
     } else {
       audio.pause();
-      btn.classList.remove('playing');
-      btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('aria-label', 'Play background music');
-      btn.setAttribute('title', 'Play background music');
-      if (icon) icon.textContent = '🔇';
+      setPlayingUI(false);
     }
   });
 })();
