@@ -400,11 +400,22 @@ if ('IntersectionObserver' in window) {
   const btn = document.getElementById('audio-toggle');
   if (!audio || !btn) return;
   const icon = btn.querySelector('.nf-audio-icon');
+  const START_TIME = 38;
   audio.volume = 0.35;
+  let initializedStart = false;
+
+  audio.addEventListener('ended', () => {
+    audio.currentTime = START_TIME;
+    audio.play().catch(() => {});
+  });
 
   btn.addEventListener('click', async () => {
     if (audio.paused) {
       try {
+        if (!initializedStart) {
+          audio.currentTime = START_TIME;
+          initializedStart = true;
+        }
         await audio.play();
         btn.classList.add('playing');
         btn.setAttribute('aria-pressed', 'true');
