@@ -394,23 +394,14 @@ if ('IntersectionObserver' in window) {
 })();
 
 
-// ─── BACKGROUND AUDIO TOGGLE (OFF BY DEFAULT) ───
-(function initAudioToggle() {
+// ─── BACKGROUND AUDIO AUTOPLAY (NO ICON) ───
+(function initAudioAutoplay() {
   const audio = document.getElementById('bg-audio');
-  const btn = document.getElementById('audio-toggle');
-  if (!audio || !btn) return;
-  const icon = btn.querySelector('.nf-audio-icon');
+  if (!audio) return;
+
   const START_TIME = 38;
   audio.volume = 0.35;
   let initializedStart = false;
-
-  function setPlayingUI(isPlaying) {
-    btn.classList.toggle('playing', isPlaying);
-    btn.setAttribute('aria-pressed', String(isPlaying));
-    btn.setAttribute('aria-label', isPlaying ? 'Pause background music' : 'Play background music');
-    btn.setAttribute('title', isPlaying ? 'Pause background music' : 'Play background music');
-    if (icon) icon.textContent = isPlaying ? '🔊' : '🔇';
-  }
 
   async function startAudio() {
     try {
@@ -419,7 +410,6 @@ if ('IntersectionObserver' in window) {
         initializedStart = true;
       }
       await audio.play();
-      setPlayingUI(true);
       return true;
     } catch {
       return false;
@@ -431,7 +421,6 @@ if ('IntersectionObserver' in window) {
     audio.play().catch(() => {});
   });
 
-  // Try autoplay on load; if blocked by browser, start on first user gesture
   startAudio().then((ok) => {
     if (ok) return;
     const unlock = () => {
@@ -443,15 +432,5 @@ if ('IntersectionObserver' in window) {
     document.addEventListener('click', unlock, { once: true });
     document.addEventListener('touchstart', unlock, { once: true });
     document.addEventListener('keydown', unlock, { once: true });
-  });
-
-  btn.addEventListener('click', async (e) => {
-    e.stopPropagation();
-    if (audio.paused) {
-      await startAudio();
-    } else {
-      audio.pause();
-      setPlayingUI(false);
-    }
   });
 })();
