@@ -403,13 +403,25 @@ if ('IntersectionObserver' in window) {
   audio.volume = 0.35;
   let initializedStart = false;
 
-  async function startAudio() {
-    try {
-      if (!initializedStart) {
+  function seekToStart() {
+    if (initializedStart) return;
+    if (audio.readyState >= 1) {
+      try {
         audio.currentTime = START_TIME;
         initializedStart = true;
-      }
+      } catch {}
+    }
+  }
+
+  audio.addEventListener('loadedmetadata', seekToStart, { once: true });
+
+  async function startAudio() {
+    try {
+      seekToStart();
       await audio.play();
+      if (!initializedStart) {
+        seekToStart();
+      }
       return true;
     } catch {
       return false;
@@ -423,14 +435,13 @@ if ('IntersectionObserver' in window) {
 
   startAudio().then((ok) => {
     if (ok) return;
-    const unlock = () => {
-      startAudio();
-      document.removeEventListener('click', unlock);
-      document.removeEventListener('touchstart', unlock);
-      document.removeEventListener('keydown', unlock);
+    const events = ['pointerdown', 'click', 'touchstart', 'keydown'];
+    const unlock = async () => {
+      const played = await startAudio();
+      if (played) {
+        events.forEach((ev) => document.removeEventListener(ev, unlock));
+      }
     };
-    document.addEventListener('click', unlock, { once: true });
-    document.addEventListener('touchstart', unlock, { once: true });
-    document.addEventListener('keydown', unlock, { once: true });
+    events.forEach((ev) => document.addEventListener(ev, unlock, { passive: true }));
   });
 })();
