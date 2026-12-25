@@ -229,6 +229,10 @@ if (toggle && nav) {
   }
 
   let idleStart = 0;
+  const auraEl = container.querySelector('.nf-portrait-aura');
+  const orbEls = document.querySelectorAll('.nf-orb');
+  const half = size / 2;
+
   function idleLoop(now) {
     if (!tabVisible || isGathering) {
       idleRaf = 0;
@@ -236,15 +240,44 @@ if (toggle && nav) {
     }
     if (!idleStart) idleStart = now;
     const elapsed = (now - idleStart) * 0.001;
+
+    // Real-time Web Audio beat values (0..1) while song is playing
+    const beat = window.__nfGetBeat ? window.__nfGetBeat() : { bass: 0, energy: 0, active: false };
+    const bass = beat.bass;
+    const kick = bass > 0.42 ? (bass - 0.42) * 1.9 : 0;
+
+    // Sync crimson aura glow & hero orbs to song rhythm
+    if (beat.active) {
+      if (auraEl) {
+        auraEl.style.animation = 'none';
+        auraEl.style.transform = `scale(${(0.95 + bass * 0.24).toFixed(3)})`;
+        auraEl.style.opacity = (0.58 + bass * 0.42).toFixed(3);
+      }
+      if (orbEls.length) {
+        const orbOpacity = (0.3 + beat.energy * 0.28).toFixed(3);
+        orbEls.forEach(o => { o.style.opacity = orbOpacity; });
+      }
+    }
+
     ctx.clearRect(0, 0, size, size);
 
     for (let i = 0; i < settledParticles.length; i++) {
       const p = settledParticles[i];
-      const tx = p.tx + Math.sin(elapsed * 1.3 + p.phase) * 0.45;
-      const ty = p.ty + Math.cos(elapsed * 1.1 + p.phase) * 0.45;
+      let tx = p.tx + Math.sin(elapsed * 1.3 + p.phase) * 0.45;
+      let ty = p.ty + Math.cos(elapsed * 1.1 + p.phase) * 0.45;
 
-      p.vx += (tx - p.x) * 0.06;
-      p.vy += (ty - p.y) * 0.06;
+      // Subtle outward radial ripple on strong bass hits
+      if (kick > 0) {
+        const rx = p.tx - half;
+        const ry = p.ty - half;
+        const rLen = Math.hypot(rx, ry) || 1;
+        const push = kick * (6 + (rLen / half) * 8);
+        tx += (rx / rLen) * push;
+        ty += (ry / rLen) * push;
+      }
+
+      p.vx += (tx - p.x) * 0.085;
+      p.vy += (ty - p.y) * 0.085;
 
       if (!isTouchDevice) {
         const mdx = p.x - mouse.x;
@@ -257,14 +290,15 @@ if (toggle && nav) {
         }
       }
 
-      p.vx *= 0.8;
-      p.vy *= 0.8;
+      p.vx *= 0.78;
+      p.vy *= 0.78;
       p.x += p.vx;
       p.y += p.vy;
 
+      const drawR = p.r * (1 + bass * 0.42);
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -683,7 +717,7 @@ if (toggle && nav) {
   targets.forEach(el => obs.observe(el));
 })();
 
-// ─── BACKGROUND AUDIO AUTOPLAY FROM 0:38 (BEST-EFFORT, NO ICON) ───
+// ─── BACKGROUND AUDIO AUTOPLAY + WEB AUDIO BEAT ANALYSER ───
 (function initAudioAutoplay() {
   const audio = document.getElementById('bg-audio');
   if (!audio) return;
@@ -691,6 +725,48 @@ if (toggle && nav) {
   const START_TIME = 38;
   audio.volume = 0.35;
   let initializedStart = false;
+
+  // Web Audio API AnalyserNode (lazy-connected safely on play)
+  let audioCtx = null;
+  let analyser = null;
+  let freqData = null;
+  let sourceConnected = false;
+
+  function ensureAnalyser() {
+    if (sourceConnected) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.82;
+      const src = audioCtx.createMediaElementSource(audio);
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      sourceConnected = true;
+    } catch {
+      // Fail silently — regular audio playback still works
+    }
+  }
+
+  window.__nfGetBeat = function getBeat() {
+    if (!analyser || !freqData || audio.paused || !audioCtx || audioCtx.state !== 'running') {
+      return { bass: 0, energy: 0, active: false };
+    }
+    analyser.getByteFrequencyData(freqData);
+    let bassSum = 0;
+    const bassBins = 8; // low frequencies (~20-350 Hz)
+    for (let i = 0; i < bassBins; i++) bassSum += freqData[i];
+    let totalSum = 0;
+    for (let i = 0; i < freqData.length; i++) totalSum += freqData[i];
+    return {
+      bass: bassSum / (bassBins * 255),
+      energy: totalSum / (freqData.length * 255),
+      active: true
+    };
+  };
 
   function seekToStart() {
     if (initializedStart) return;
@@ -714,6 +790,10 @@ if (toggle && nav) {
 
   async function startAudio() {
     try {
+      ensureAnalyser();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        await audioCtx.resume().catch(() => {});
+      }
       seekToStart();
       await audio.play();
       if (!initializedStart) seekToStart();
