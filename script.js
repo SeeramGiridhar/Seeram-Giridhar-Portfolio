@@ -1,9 +1,12 @@
 /* ═══════════════════════════════════════════════════════════
-   Netflix-Style Portfolio — JavaScript (Polished Edition)
-   Handles: glass header, active nav spy, mobile nav,
-   delayed 2.2s cinematic molecule portrait (swirl + hover),
-   typing role cycle, cursor glow, 3D tilt, scroll progress,
-   hero parallax, staggered reveals, skill bars & autoplay audio
+   Netflix-Style Portfolio — JavaScript (v14 Full-Screen FX)
+   Features:
+   - Full-viewport particle storm collecting into face on open
+   - Automatic re-transformation whenever scrolling back to top
+   - Advanced Skills showcase: category filter pills, spotlight
+     cursor sheen, animated % counters, drag-to-scroll & dots
+   - Glass header, active nav spy, typing role cycle, cursor glow,
+     3D tilt cards, scroll progress, hero parallax & autoplay audio
    ═══════════════════════════════════════════════════════════ */
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +39,6 @@ if (toggle && nav) {
     });
   });
 
-  // Close mobile nav when clicking outside
   document.addEventListener('click', (e) => {
     if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
       nav.classList.remove('open');
@@ -66,53 +68,396 @@ if (toggle && nav) {
   sections.forEach(sec => spy.observe(sec));
 })();
 
-// ─── CAROUSEL NAVIGATION ───
-document.querySelectorAll('.nf-carousel-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const carousel = btn.closest('.nf-carousel');
-    const track = carousel && carousel.querySelector('.nf-carousel-track');
-    if (!track) return;
-    const dir = parseInt(btn.dataset.dir, 10) || 1;
-    track.scrollBy({ left: dir * track.clientWidth * 0.7, behavior: 'smooth' });
-  });
-});
+// ─── ADVANCED INTERACTIVE TECHNICAL SKILLS SHOWCASE ───
+(function initAdvancedSkills() {
+  const track = document.getElementById('skills-track');
+  const dotsWrap = document.getElementById('skills-dots');
+  const cards = Array.from(document.querySelectorAll('.nf-skill-card.nf-skill-pro'));
+  const pills = Array.from(document.querySelectorAll('.nf-filter-pill'));
+  if (!track || !cards.length) return;
 
-// ─── SKILL BAR ANIMATION ───
-const skillBars = document.querySelectorAll('.nf-skill-fill');
-if (!reducedMotion && 'IntersectionObserver' in window) {
-  const barObserver = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const target = entry.target;
-        const width = target.style.width;
-        target.style.width = '0%';
+  // Arrow navigation
+  document.querySelectorAll('.nf-carousel-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const carousel = btn.closest('.nf-carousel');
+      const t = carousel && carousel.querySelector('.nf-carousel-track');
+      if (!t) return;
+      const dir = parseInt(btn.dataset.dir, 10) || 1;
+      t.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    });
+  });
+
+  // Mouse-tracked spotlight sheen per card
+  if (!isTouchDevice) {
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+        card.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      }, { passive: true });
+    });
+  }
+
+  // Animated % counter + progress fill on viewport entry
+  function animatePct(card) {
+    const pctEl = card.querySelector('.nf-skill-pct');
+    const fill = card.querySelector('.nf-skill-fill');
+    const targetPct = parseInt(card.dataset.pct, 10) || 0;
+    if (reducedMotion) {
+      if (pctEl) pctEl.textContent = `${targetPct}%`;
+      if (fill) fill.style.width = `${targetPct}%`;
+      return;
+    }
+    if (fill) {
+      fill.style.width = '0%';
+      requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            target.style.width = width;
-          });
+          fill.style.width = `${targetPct}%`;
         });
-        obs.unobserve(target);
+      });
+    }
+    if (pctEl) {
+      const start = performance.now();
+      const dur = 1100;
+      function step(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        pctEl.textContent = `${Math.round(targetPct * eased)}%`;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const barObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animatePct(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    cards.forEach(card => barObserver.observe(card));
+  } else {
+    cards.forEach(animatePct);
+  }
+
+  // Pagination dots synchronized with visible cards & scroll
+  let visibleCards = cards.slice();
+
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    if (visibleCards.length <= 1) return;
+    visibleCards.forEach((card, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'nf-carousel-dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to skill card ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        track.scrollTo({
+          left: Math.max(0, card.offsetLeft - track.offsetLeft - 4),
+          behavior: 'smooth'
+        });
+      });
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  function updateFocusDot() {
+    if (!dotsWrap || !visibleCards.length) return;
+    const scrollMid = track.scrollLeft + 40;
+    let activeIdx = 0;
+    let minDist = Infinity;
+    visibleCards.forEach((card, i) => {
+      const dist = Math.abs(card.offsetLeft - track.offsetLeft - scrollMid);
+      if (dist < minDist) {
+        minDist = dist;
+        activeIdx = i;
       }
     });
-  }, { threshold: 0.4 });
-  skillBars.forEach(bar => barObserver.observe(bar));
-}
+    const dots = dotsWrap.querySelectorAll('.nf-carousel-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    visibleCards.forEach((c, i) => c.classList.toggle('is-focused', i === activeIdx && visibleCards.length > 1));
+  }
 
-// ─── DELAYED CINEMATIC MOLECULE / PARTICLE PORTRAIT (2.2s DELAY) ───
+  track.addEventListener('scroll', () => requestAnimationFrame(updateFocusDot), { passive: true });
+  buildDots();
+  updateFocusDot();
+
+  // Category filter pills
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.filter;
+      pills.forEach(p => {
+        const active = p === pill;
+        p.classList.toggle('active', active);
+        p.setAttribute('aria-selected', String(active));
+      });
+      visibleCards = [];
+      cards.forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.classList.toggle('is-hidden', !show);
+        if (show) {
+          visibleCards.push(card);
+          animatePct(card);
+        }
+      });
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      buildDots();
+      updateFocusDot();
+    });
+  });
+
+  // Desktop drag-to-scroll
+  if (!isTouchDevice) {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    track.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) return;
+      isDown = true;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+      track.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      track.scrollLeft = startScroll - (e.clientX - startX);
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+  }
+})();
+
+// ─── FULL-SCREEN PARTICLE COLLECTION + RE-TRANSFORM ON SCROLL TO TOP ───
 (function initMoleculePortrait() {
   const container = document.querySelector('.nf-hero-portrait');
   const canvas = document.getElementById('molecule-canvas');
-  if (!canvas || !container) return;
+  const overlay = document.getElementById('particle-overlay');
+  if (!canvas || !container || !overlay) return;
+
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const octxOverlay = overlay.getContext('2d');
+  if (!ctx || !octxOverlay) return;
 
   const size = 420;
   canvas.width = size;
   canvas.height = size;
-  const ENTRANCE_DELAY_MS = 2200; // 2.2s cinematic delay before forming
 
+  const isMobile = () => window.innerWidth <= 900;
   const img = new Image();
   img.src = 'profile.jpg';
+
+  let baseParticles = []; // normalized [0..1] portrait coordinates
+  let settledParticles = [];
+  let idleRaf = 0;
+  let gatherRaf = 0;
+  let isGathering = false;
+  let hasLeftHero = false;
+  let lastGatherTime = 0;
+  let tabVisible = true;
+
+  const mouse = { x: -9999, y: -9999, radius: 60 };
+  if (!isTouchDevice) {
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * size;
+      mouse.y = ((e.clientY - rect.top) / rect.height) * size;
+    }, { passive: true });
+    canvas.addEventListener('mouseleave', () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+  }
+
+  function resizeOverlay() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    overlay.width = Math.round(window.innerWidth * dpr);
+    overlay.height = Math.round(window.innerHeight * dpr);
+    octxOverlay.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawStaticPortrait() {
+    ctx.clearRect(0, 0, size, size);
+    for (const p of settledParticles) {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.tx, p.ty, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  let idleStart = 0;
+  function idleLoop(now) {
+    if (!tabVisible || isGathering) {
+      idleRaf = 0;
+      return;
+    }
+    if (!idleStart) idleStart = now;
+    const elapsed = (now - idleStart) * 0.001;
+    ctx.clearRect(0, 0, size, size);
+
+    for (let i = 0; i < settledParticles.length; i++) {
+      const p = settledParticles[i];
+      const tx = p.tx + Math.sin(elapsed * 1.3 + p.phase) * 0.45;
+      const ty = p.ty + Math.cos(elapsed * 1.1 + p.phase) * 0.45;
+
+      p.vx += (tx - p.x) * 0.06;
+      p.vy += (ty - p.y) * 0.06;
+
+      if (!isTouchDevice) {
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist < mouse.radius && mdist > 0.1) {
+          const force = (mouse.radius - mdist) / mouse.radius;
+          p.vx += (mdx / mdist) * force * 5;
+          p.vy += (mdy / mdist) * force * 5;
+        }
+      }
+
+      p.vx *= 0.8;
+      p.vy *= 0.8;
+      p.x += p.vx;
+      p.y += p.vy;
+
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    idleRaf = requestAnimationFrame(idleLoop);
+  }
+
+  function startIdle() {
+    if (reducedMotion || !tabVisible || idleRaf) return;
+    idleRaf = requestAnimationFrame(idleLoop);
+  }
+
+  // Full-screen collection storm: scatter across entire viewport -> converge into face!
+  function runFullScreenGather() {
+    if (reducedMotion || !baseParticles.length || isGathering) return;
+    const nowMs = Date.now();
+    if (nowMs - lastGatherTime < 1400) return;
+    lastGatherTime = nowMs;
+    isGathering = true;
+
+    if (idleRaf) {
+      cancelAnimationFrame(idleRaf);
+      idleRaf = 0;
+    }
+    if (gatherRaf) {
+      cancelAnimationFrame(gatherRaf);
+      gatherRaf = 0;
+    }
+
+    resizeOverlay();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = container.getBoundingClientRect();
+
+    // Hide hero portrait briefly while overlay swarm collects from the whole screen
+    container.classList.add('gathering');
+    container.classList.remove('settled');
+    overlay.classList.add('active');
+
+    // Compute exact screen-space target coordinates for each molecule
+    const flying = baseParticles.map(p => {
+      const targetX = rect.left + p.nx * rect.width;
+      const targetY = rect.top + p.ny * rect.height;
+      // Start scattered across the ENTIRE screen with slight margin outside edges too
+      const startX = (Math.random() * 1.18 - 0.09) * vw;
+      const startY = (Math.random() * 1.18 - 0.09) * vh;
+      const delay = Math.random() * 0.38; // staggered wave convergence
+      return {
+        sx: startX,
+        sy: startY,
+        tx: targetX,
+        ty: targetY,
+        r: Math.max(1.05, p.r * (rect.width / size) * 1.05),
+        color: p.color,
+        delay,
+        dur: 1.55 + Math.random() * 0.55,
+        swirl: (Math.random() - 0.5) * 120
+      };
+    });
+
+    const t0 = performance.now();
+    const totalDuration = 2500; // ms for full storm convergence
+
+    function frame(now) {
+      if (!tabVisible) {
+        finishGather();
+        return;
+      }
+      const elapsed = (now - t0) * 0.001;
+      octxOverlay.clearRect(0, 0, vw, vh);
+
+      // Update live target anchor in case viewport shifts slightly during hero settle
+      const liveRect = container.getBoundingClientRect();
+      const dxRect = liveRect.left - rect.left;
+      const dyRect = liveRect.top - rect.top;
+
+      let allDone = true;
+      for (let i = 0; i < flying.length; i++) {
+        const f = flying[i];
+        const raw = (elapsed - f.delay) / f.dur;
+        if (raw < 1) allDone = false;
+        const p = Math.max(0, Math.min(1, raw));
+        // Smooth cubic ease-out with gentle arc swirl
+        const ease = 1 - Math.pow(1 - p, 3.2);
+        const arc = Math.sin(p * Math.PI) * f.swirl * (1 - p);
+
+        const tx = f.tx + dxRect;
+        const ty = f.ty + dyRect;
+        const x = f.sx + (tx - f.sx) * ease + arc;
+        const y = f.sy + (ty - f.sy) * ease - arc * 0.45;
+
+        octxOverlay.fillStyle = f.color;
+        octxOverlay.beginPath();
+        octxOverlay.arc(x, y, f.r, 0, Math.PI * 2);
+        octxOverlay.fill();
+      }
+
+      if (!allDone && (now - t0) < totalDuration) {
+        gatherRaf = requestAnimationFrame(frame);
+      } else {
+        finishGather();
+      }
+    }
+
+    function finishGather() {
+      gatherRaf = 0;
+      // Snap settled portrait particles into exact place before crossfade
+      settledParticles.forEach(p => {
+        p.x = p.tx;
+        p.y = p.ty;
+        p.vx = 0;
+        p.vy = 0;
+      });
+      drawStaticPortrait();
+
+      container.classList.remove('gathering');
+      container.classList.add('entered', 'settled');
+      overlay.classList.remove('active');
+      isGathering = false;
+
+      setTimeout(() => {
+        if (!isGathering) octxOverlay.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }, 400);
+
+      startIdle();
+    }
+
+    gatherRaf = requestAnimationFrame(frame);
+  }
 
   img.onload = () => {
     const off = document.createElement('canvas');
@@ -133,8 +478,7 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     octx.restore();
 
     const data = octx.getImageData(0, 0, size, size).data;
-    const gap = 5;
-    const particles = [];
+    const gap = isMobile() ? 6 : 5;
 
     for (let y = 0; y < size; y += gap) {
       for (let x = 0; x < size; x += gap) {
@@ -149,13 +493,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
         if (r > 240 && g > 240 && b > 240) continue;
 
         const radius = brightness > 180 ? 2.15 : brightness > 110 ? 1.7 : 1.3;
-
-        // Swirl start angle offset from target pixel angle for cinematic vortex reveal
-        const baseAngle = Math.atan2(y - size / 2, x - size / 2);
-        const swirlAngle = baseAngle + (Math.random() * 0.9 + 0.65);
-        const dist = size * (0.68 + Math.random() * 0.95);
-
-        // Netflix cinematic crimson-to-white palette
         const t = brightness / 255;
         let pr, pg, pb, pa;
         if (t < 0.45) {
@@ -163,126 +500,58 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
           pr = Math.round(130 + 99 * k);
           pg = Math.round(10 + 10 * k);
           pb = Math.round(12 + 12 * k);
-          pa = 0.58 + 0.3 * k;
+          pa = 0.6 + 0.3 * k;
         } else {
           const k = (t - 0.45) / 0.55;
           pr = Math.round(229 + 26 * k);
           pg = Math.round(20 + 215 * k);
           pb = Math.round(24 + 211 * k);
-          pa = 0.82 + 0.18 * k;
+          pa = 0.84 + 0.16 * k;
         }
 
-        particles.push({
-          tx: x,
-          ty: y,
-          x: size / 2 + Math.cos(swirlAngle) * dist,
-          y: size / 2 + Math.sin(swirlAngle) * dist,
-          vx: 0,
-          vy: 0,
-          r: radius,
+        const color = `rgba(${pr}, ${pg}, ${pb}, ${pa.toFixed(2)})`;
+        baseParticles.push({ nx: x / size, ny: y / size, r: radius, color });
+        settledParticles.push({
+          tx: x, ty: y, x, y, vx: 0, vy: 0, r: radius,
           phase: Math.random() * Math.PI * 2,
-          color: `rgba(${pr}, ${pg}, ${pb}, ${pa.toFixed(2)})`
+          color
         });
       }
     }
 
-    // Immediate static render for reduced-motion users
     if (reducedMotion) {
-      container.classList.add('entered');
-      ctx.clearRect(0, 0, size, size);
-      for (const p of particles) {
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.tx, p.ty, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      container.classList.add('entered', 'settled');
+      drawStaticPortrait();
       return;
     }
 
-    const mouse = { x: -9999, y: -9999, radius: 60 };
-    if (!isTouchDevice) {
-      canvas.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = ((e.clientX - rect.left) / rect.width) * size;
-        mouse.y = ((e.clientY - rect.top) / rect.height) * size;
-      }, { passive: true });
-      canvas.addEventListener('mouseleave', () => {
-        mouse.x = -9999;
-        mouse.y = -9999;
-      });
-    }
-
-    let animStart = 0;
-    let running = true;
-
-    function animate(now) {
-      if (!running) return;
-      if (!animStart) animStart = now;
-      const elapsed = (now - animStart) * 0.001; // seconds since entrance
-
-      // Smooth ramp spring stiffness so vortex pulls in gracefully over ~1.8s
-      const ramp = Math.min(1, elapsed / 1.4);
-      const spring = 0.018 + 0.036 * ramp * ramp;
-      const damping = 0.8 + 0.04 * ramp;
-
-      ctx.clearRect(0, 0, size, size);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Subtle organic idle shimmer once settled
-        const drift = ramp > 0.85 ? 0.45 : 0;
-        const targetX = p.tx + Math.sin(elapsed * 1.3 + p.phase) * drift;
-        const targetY = p.ty + Math.cos(elapsed * 1.1 + p.phase) * drift;
-
-        const dx = targetX - p.x;
-        const dy = targetY - p.y;
-        p.vx += dx * spring;
-        p.vy += dy * spring;
-
-        // Desktop cursor repel interaction
-        if (!isTouchDevice) {
-          const mdx = p.x - mouse.x;
-          const mdy = p.y - mouse.y;
-          const mdist = Math.hypot(mdx, mdy);
-          if (mdist < mouse.radius && mdist > 0.1) {
-            const force = (mouse.radius - mdist) / mouse.radius;
-            p.vx += (mdx / mdist) * force * 5;
-            p.vy += (mdy / mdist) * force * 5;
-          }
-        }
-
-        p.vx *= damping;
-        p.vy *= damping;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(animate);
-    }
-
-    // Pause canvas loop when tab is hidden to save battery/CPU
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        running = false;
-      } else if (!running && container.classList.contains('entered')) {
-        running = true;
-        requestAnimationFrame(animate);
-      }
+    // Trigger full-screen particle collection RIGHT as the site opens (after brief paint)
+    requestAnimationFrame(() => {
+      setTimeout(() => runFullScreenGather(), 180);
     });
 
-    // Wait 2.2s after load before triggering the visual reveal + swirl formation
-    setTimeout(() => {
-      container.classList.add('entered');
-      requestAnimationFrame(animate);
-      setTimeout(() => {
-        container.classList.add('settled');
-      }, 1250);
-    }, ENTRANCE_DELAY_MS);
+    // Re-trigger full-screen transformation whenever user scrolls back to top from below!
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const leaveThreshold = Math.max(420, window.innerHeight * 0.55);
+      if (y > leaveThreshold) {
+        hasLeftHero = true;
+      } else if (hasLeftHero && y < 90 && !isGathering) {
+        hasLeftHero = false;
+        runFullScreenGather();
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (isGathering) resizeOverlay();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      tabVisible = !document.hidden;
+      if (tabVisible && container.classList.contains('entered') && !isGathering) {
+        startIdle();
+      }
+    });
   };
 })();
 
@@ -397,7 +666,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
         if (window.innerWidth > 900 && scrollTop > 0 && portrait.classList.contains('entered')) {
           portrait.style.transform = `translate3d(0, calc(-48% + ${(scrollTop * 0.08).toFixed(1)}px), 0) scale(1)`;
         } else {
-          // Keep CSS entrance transform intact at scrollY=0 and never apply -48% on mobile
           portrait.style.transform = '';
         }
       }
@@ -455,7 +723,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
       el.classList.add('visible');
       observer.unobserve(el);
 
-      // Clear reveal delay on project cards once revealed so 3D tilt responds instantaneously
       if (el.classList.contains('nf-project-card')) {
         const delayMs = parseFloat(el.style.transitionDelay) || 0;
         setTimeout(() => {
@@ -469,7 +736,7 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   targets.forEach(el => obs.observe(el));
 })();
 
-// ─── BACKGROUND AUDIO AUTOPLAY FROM 0:38 (NO ICON) ───
+// ─── BACKGROUND AUDIO AUTOPLAY FROM 0:38 (BEST-EFFORT, NO ICON) ───
 (function initAudioAutoplay() {
   const audio = document.getElementById('bg-audio');
   if (!audio) return;
@@ -509,9 +776,10 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     }
   }
 
+  // Try immediately on open; if browser blocks unmuted autoplay, unlock on earliest gesture
   startAudio().then((ok) => {
     if (ok) return;
-    const events = ['pointerdown', 'click', 'touchstart', 'keydown'];
+    const events = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
     const unlock = async () => {
       const played = await startAudio();
       if (played) {

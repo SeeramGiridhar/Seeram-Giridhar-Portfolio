@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -32,6 +32,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="particle-overlay" class="nf-particle-overlay" aria-hidden="true"></canvas>
 
   <!-- ═══════════════ NETFLIX-STYLE HEADER ═══════════════ -->
   <header class="nf-header" id="top">
@@ -144,49 +145,74 @@
       </div>
     </section>
 
-    <!-- ═══════════════ SKILLS ROW (Netflix carousel style) ═══════════════ -->
+    <!-- ═══════════════ SKILLS ROW (Advanced Interactive Showcase) ═══════════════ -->
     <section id="skills" class="nf-row-section" aria-labelledby="skills-title">
       <div class="nf-row-container">
-        <h2 id="skills-title" class="nf-row-title reveal">Technical Skills</h2>
-        <div class="nf-carousel reveal">
+        <div class="nf-skills-head">
+          <h2 id="skills-title" class="nf-row-title reveal">Technical Skills</h2>
+          <div class="nf-skill-filters reveal" role="tablist" aria-label="Filter technical skills">
+            <button type="button" class="nf-filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="nf-filter-pill" data-filter="languages" role="tab" aria-selected="false">Languages</button>
+            <button type="button" class="nf-filter-pill" data-filter="core" role="tab" aria-selected="false">Core CS</button>
+            <button type="button" class="nf-filter-pill" data-filter="backend" role="tab" aria-selected="false">Backend</button>
+            <button type="button" class="nf-filter-pill" data-filter="tools" role="tab" aria-selected="false">Tools</button>
+            <button type="button" class="nf-filter-pill" data-filter="ai" role="tab" aria-selected="false">AI</button>
+          </div>
+        </div>
+        <div class="nf-carousel nf-skills-carousel reveal">
           <button class="nf-carousel-btn nf-carousel-prev" aria-label="Scroll left" data-dir="-1">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polyline points="15 18 9 12 15 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
           </button>
           <div class="nf-carousel-track" id="skills-track">
-            <article class="nf-skill-card">
-              <div class="nf-skill-number">01</div>
+            <article class="nf-skill-card nf-skill-pro" data-cat="languages" data-pct="85">
+              <div class="nf-skill-top">
+                <span class="nf-skill-number">01</span>
+                <span class="nf-skill-pct">0%</span>
+              </div>
               <h3>Programming Languages</h3>
               <div class="nf-chips">
                 <span>Java</span><span>C</span><span>Python</span><span>SQL</span>
               </div>
               <div class="nf-skill-bar"><div class="nf-skill-fill" style="width:85%"></div></div>
             </article>
-            <article class="nf-skill-card">
-              <div class="nf-skill-number">02</div>
+            <article class="nf-skill-card nf-skill-pro" data-cat="core" data-pct="78">
+              <div class="nf-skill-top">
+                <span class="nf-skill-number">02</span>
+                <span class="nf-skill-pct">0%</span>
+              </div>
               <h3>Core CS Subjects</h3>
               <div class="nf-chips">
                 <span>Computer Networks</span><span>Operating Systems</span>
               </div>
               <div class="nf-skill-bar"><div class="nf-skill-fill" style="width:78%"></div></div>
             </article>
-            <article class="nf-skill-card">
-              <div class="nf-skill-number">03</div>
+            <article class="nf-skill-card nf-skill-pro" data-cat="backend" data-pct="72">
+              <div class="nf-skill-top">
+                <span class="nf-skill-number">03</span>
+                <span class="nf-skill-pct">0%</span>
+              </div>
               <h3>Deployment &amp; Backend (Basic)</h3>
               <div class="nf-chips">
                 <span>Supabase</span><span>Netlify</span><span>Firebase</span><span>Vercel</span>
               </div>
               <div class="nf-skill-bar"><div class="nf-skill-fill" style="width:72%"></div></div>
             </article>
-            <article class="nf-skill-card">
-              <div class="nf-skill-number">04</div>
+            <article class="nf-skill-card nf-skill-pro" data-cat="tools" data-pct="75">
+              <div class="nf-skill-top">
+                <span class="nf-skill-number">04</span>
+                <span class="nf-skill-pct">0%</span>
+              </div>
               <h3>Version Control</h3>
               <div class="nf-chips">
                 <span>GitHub</span>
               </div>
               <div class="nf-skill-bar"><div class="nf-skill-fill" style="width:75%"></div></div>
             </article>
-            <article class="nf-skill-card">
-              <div class="nf-skill-number">05</div>
+            <article class="nf-skill-card nf-skill-pro" data-cat="ai" data-pct="70">
+              <div class="nf-skill-top">
+                <span class="nf-skill-number">05</span>
+                <span class="nf-skill-pct">0%</span>
+              </div>
               <h3>Artificial Intelligence</h3>
               <div class="nf-chips">
                 <span>Google Gemini API</span><span>AI Fundamentals</span><span>AI-Assisted Development</span><span>Antigravity</span>
@@ -197,6 +223,7 @@
           <button class="nf-carousel-btn nf-carousel-next" aria-label="Scroll right" data-dir="1">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polyline points="9 18 15 12 9 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
           </button>
+          <div class="nf-carousel-dots" id="skills-dots" aria-label="Skill card pagination"></div>
         </div>
       </div>
     </section>
@@ -430,6 +457,6 @@
     <source src="all_stars.mp3" type="audio/mpeg" />
   </audio>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>

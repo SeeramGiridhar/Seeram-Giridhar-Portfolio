@@ -1530,3 +1530,250 @@ main section[id] {
   }
   .nf-scroll-progress { display: none; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   v14 UPGRADE: FULL-SCREEN PARTICLE COLLECT OVERLAY +
+   ADVANCED INTERACTIVE SKILLS SHOWCASE
+   ═══════════════════════════════════════════════════════════ */
+
+/* Full-screen non-blocking particle collection canvas */
+.nf-particle-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.nf-particle-overlay.active {
+  opacity: 1;
+}
+
+/* Portrait anchor container: always visible on layout, canvas crossfades smoothly */
+.nf-hero-portrait.gathering {
+  opacity: 0 !important;
+  filter: blur(4px) !important;
+  transition: opacity 0.25s ease !important;
+}
+
+/* ─── ADVANCED SKILLS HEADER & FILTER PILLS ─── */
+.nf-skills-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.nf-skills-head .nf-row-title {
+  margin-bottom: 0;
+}
+
+.nf-skill-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nf-filter-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nf-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-filter-pill:hover {
+  color: #fff;
+  border-color: rgba(229, 9, 20, 0.5);
+  background: rgba(229, 9, 20, 0.1);
+}
+
+.nf-filter-pill.active {
+  color: #fff;
+  border-color: var(--nf-red);
+  background: linear-gradient(135deg, #e50914 0%, #a3060e 100%);
+  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.38);
+}
+
+/* ─── ADVANCED GLASS SPOTLIGHT SKILL CARDS ─── */
+.nf-skills-carousel .nf-carousel-track {
+  cursor: grab;
+  padding: 12px 4px 18px;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.nf-skills-carousel .nf-carousel-track.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.nf-skill-card.nf-skill-pro {
+  --mx: 50%;
+  --my: 50%;
+  flex: 0 0 296px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(240px circle at var(--mx) var(--my), rgba(229, 9, 20, 0.16), transparent 65%),
+    linear-gradient(160deg, rgba(34, 34, 34, 0.92) 0%, rgba(20, 20, 20, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    opacity 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.nf-skill-card.nf-skill-pro.is-hidden {
+  display: none;
+}
+
+.nf-skill-card.nf-skill-pro:hover,
+.nf-skill-card.nf-skill-pro.is-focused {
+  border-color: rgba(229, 9, 20, 0.55);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(229, 9, 20, 0.14);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.nf-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.nf-skill-top .nf-skill-number {
+  margin-bottom: 0;
+  color: rgba(229, 9, 20, 0.55);
+}
+
+.nf-skill-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+}
+
+.nf-skill-card.nf-skill-pro .nf-chips {
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.nf-skill-card.nf-skill-pro .nf-chips span {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--nf-text);
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.nf-skill-card.nf-skill-pro:hover .nf-chips span {
+  border-color: rgba(229, 9, 20, 0.3);
+  background: rgba(229, 9, 20, 0.08);
+}
+
+.nf-skill-card.nf-skill-pro .nf-skill-bar {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: visible;
+  position: relative;
+}
+
+.nf-skill-card.nf-skill-pro .nf-skill-fill {
+  background: linear-gradient(90deg, #831010 0%, #e50914 70%, #ff636a 100%);
+  border-radius: 999px;
+  position: relative;
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.55);
+}
+
+.nf-skill-card.nf-skill-pro .nf-skill-fill::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px #e50914, 0 0 18px rgba(229, 9, 20, 0.75);
+}
+
+/* Pagination dots under carousel */
+.nf-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.nf-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.nf-carousel-dot.active {
+  width: 24px;
+  background: var(--nf-red);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.6);
+}
+
+@media (max-width: 768px) {
+  .nf-skills-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .nf-skill-filters {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .nf-skill-filters::-webkit-scrollbar { display: none; }
+  .nf-filter-pill { flex: 0 0 auto; }
+  .nf-skill-card.nf-skill-pro {
+    flex: 0 0 250px;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-particle-overlay { display: none; }
+}
