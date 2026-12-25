@@ -1904,12 +1904,14 @@ main section[id] {
 
 .nf-intro-sg {
   font-family: 'Bebas Neue', 'Impact', sans-serif;
-  font-size: clamp(4.2rem, 12vw, 6.5rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(2.6rem, 8.5vw, 5.4rem);
+  letter-spacing: 0.12em;
   color: #e50914;
   line-height: 1;
+  text-align: center;
+  padding: 0 20px;
   text-shadow: 0 0 36px rgba(229, 9, 20, 0.65);
-  animation: nfIntroPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: nfIntroPop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .nf-intro-line {
@@ -1918,17 +1920,17 @@ main section[id] {
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, #e50914, #fff, #e50914, transparent);
   box-shadow: 0 0 18px rgba(229, 9, 20, 0.85);
-  animation: nfIntroSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  animation: nfIntroSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
 }
 
 @keyframes nfIntroPop {
-  0% { opacity: 0; transform: scale(0.82); letter-spacing: 0.28em; }
-  55% { opacity: 1; transform: scale(1.04); letter-spacing: 0.14em; }
-  100% { opacity: 1; transform: scale(1); letter-spacing: 0.14em; }
+  0% { opacity: 0; transform: scale(0.86); letter-spacing: 0.22em; }
+  55% { opacity: 1; transform: scale(1.03); letter-spacing: 0.12em; }
+  100% { opacity: 1; transform: scale(1); letter-spacing: 0.12em; }
 }
 
 @keyframes nfIntroSweep {
-  to { width: min(220px, 55vw); }
+  to { width: min(360px, 72vw); }
 }
 
 /* 4. Subtle Film Grain & Cinematic Edge Vignette */
