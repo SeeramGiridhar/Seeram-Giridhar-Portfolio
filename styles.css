@@ -1181,3 +1181,121 @@ html {
   border-color: #e50914;
   box-shadow: 0 0 18px rgba(229, 9, 20, 0.6);
 }
+
+
+/* ─── MOBILE-FIRST POLISH PASS (<= 768px) ─── */
+@media (max-width: 768px) {
+  .nf-billboard {
+    min-height: auto;
+    padding: 86px 18px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nf-hero-portrait {
+    order: -1;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 10px;
+  }
+
+  .nf-billboard-title {
+    font-size: clamp(2.5rem, 12vw, 3.6rem);
+    line-height: 0.96;
+    margin-bottom: 10px;
+  }
+
+  .nf-typing-line {
+    font-size: 1rem;
+    margin: 0 0 12px;
+  }
+
+  .nf-billboard-synopsis {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    max-width: 34ch;
+    margin: 0 auto 14px;
+  }
+
+  .nf-row-section {
+    padding: 36px 0;
+  }
+
+  .nf-row-title {
+    font-size: 1.45rem;
+    margin-bottom: 16px;
+  }
+
+  .nf-about-grid {
+    gap: 12px;
+  }
+
+  .nf-about-card {
+    padding: 18px;
+  }
+
+  /* Skills carousel: auto height + smooth snap */
+  .nf-carousel-track {
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+
+  .nf-skill-card {
+    min-width: 225px;
+    height: auto;
+    min-height: 175px;
+    padding: 18px;
+    scroll-snap-align: start;
+  }
+
+  /* Project cards: compact posters & crisp spacing */
+  .nf-projects-grid {
+    gap: 18px;
+  }
+
+  .nf-project-poster {
+    min-height: 165px;
+  }
+
+  .nf-project-detail {
+    padding: 18px;
+  }
+
+  .nf-project-case-grid,
+  .nf-project-case-grid.nf-case-two {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .nf-project-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Contact & footer readability */
+  .nf-contact-card {
+    padding: 20px 16px;
+    gap: 18px;
+  }
+
+  .nf-contact-row strong {
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .nf-footer-inner {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .nf-footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+}
