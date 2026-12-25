@@ -196,6 +196,7 @@ if (toggle && nav) {
   let isGathering = false;
   let hasLeftHero = false;
   let lastGatherTime = 0;
+  let initialGatherAudioTried = false;
   let tabVisible = true;
 
   const mouse = { x: -9999, y: -9999, radius: 60 };
@@ -241,20 +242,19 @@ if (toggle && nav) {
     if (!idleStart) idleStart = now;
     const elapsed = (now - idleStart) * 0.001;
 
-    // Real-time Web Audio beat values (0..1) while song is playing
+    // Real-time Web Audio beat values (0..1) — drives ONLY background aura & orbs,
+    // keeping face particles 100% crisp & undistorted like the original portrait.
     const beat = window.__nfGetBeat ? window.__nfGetBeat() : { bass: 0, energy: 0, active: false };
     const bass = beat.bass;
-    const kick = bass > 0.42 ? (bass - 0.42) * 1.9 : 0;
 
-    // Sync crimson aura glow & hero orbs to song rhythm
     if (beat.active) {
       if (auraEl) {
         auraEl.style.animation = 'none';
-        auraEl.style.transform = `scale(${(0.95 + bass * 0.24).toFixed(3)})`;
-        auraEl.style.opacity = (0.58 + bass * 0.42).toFixed(3);
+        auraEl.style.transform = `scale(${(0.95 + bass * 0.22).toFixed(3)})`;
+        auraEl.style.opacity = (0.55 + bass * 0.4).toFixed(3);
       }
       if (orbEls.length) {
-        const orbOpacity = (0.3 + beat.energy * 0.28).toFixed(3);
+        const orbOpacity = (0.3 + beat.energy * 0.26).toFixed(3);
         orbEls.forEach(o => { o.style.opacity = orbOpacity; });
       }
     }
@@ -263,21 +263,11 @@ if (toggle && nav) {
 
     for (let i = 0; i < settledParticles.length; i++) {
       const p = settledParticles[i];
-      let tx = p.tx + Math.sin(elapsed * 1.3 + p.phase) * 0.45;
-      let ty = p.ty + Math.cos(elapsed * 1.1 + p.phase) * 0.45;
+      const tx = p.tx + Math.sin(elapsed * 1.3 + p.phase) * 0.35;
+      const ty = p.ty + Math.cos(elapsed * 1.1 + p.phase) * 0.35;
 
-      // Subtle outward radial ripple on strong bass hits
-      if (kick > 0) {
-        const rx = p.tx - half;
-        const ry = p.ty - half;
-        const rLen = Math.hypot(rx, ry) || 1;
-        const push = kick * (6 + (rLen / half) * 8);
-        tx += (rx / rLen) * push;
-        ty += (ry / rLen) * push;
-      }
-
-      p.vx += (tx - p.x) * 0.085;
-      p.vy += (ty - p.y) * 0.085;
+      p.vx += (tx - p.x) * 0.08;
+      p.vy += (ty - p.y) * 0.08;
 
       if (!isTouchDevice) {
         const mdx = p.x - mouse.x;
@@ -295,10 +285,9 @@ if (toggle && nav) {
       p.x += p.vx;
       p.y += p.vy;
 
-      const drawR = p.r * (1 + bass * 0.42);
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -317,6 +306,12 @@ if (toggle && nav) {
     if (nowMs - lastGatherTime < 1400) return;
     lastGatherTime = nowMs;
     isGathering = true;
+
+    // Trigger song start ONLY on the very first particle collection after load
+    if (!initialGatherAudioTried) {
+      initialGatherAudioTried = true;
+      if (window.__startPortfolioAudio) window.__startPortfolioAudio();
+    }
 
     if (idleRaf) {
       cancelAnimationFrame(idleRaf);
@@ -788,7 +783,23 @@ if (toggle && nav) {
     } catch {}
   });
 
+  let unlockBound = false;
+  function bindUnlock() {
+    if (unlockBound) return;
+    unlockBound = true;
+    const events = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
+    const unlock = async () => {
+      const played = await startAudio();
+      if (played) {
+        events.forEach(ev => document.removeEventListener(ev, unlock));
+      }
+    };
+    events.forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
+  }
+
   async function startAudio() {
+    // Never interrupt or restart an already playing song
+    if (!audio.paused) return true;
     try {
       ensureAnalyser();
       if (audioCtx && audioCtx.state === 'suspended') {
@@ -799,20 +810,13 @@ if (toggle && nav) {
       if (!initializedStart) seekToStart();
       return true;
     } catch {
+      bindUnlock();
       return false;
     }
   }
 
-  // Try immediately on open; if browser blocks unmuted autoplay, unlock on earliest gesture
-  startAudio().then((ok) => {
-    if (ok) return;
-    const events = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
-    const unlock = async () => {
-      const played = await startAudio();
-      if (played) {
-        events.forEach(ev => document.removeEventListener(ev, unlock));
-      }
-    };
-    events.forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
-  });
+  // Exposed for the FIRST runFullScreenGather() call only
+  window.__startPortfolioAudio = startAudio;
+  // Always keep earliest-gesture fallback ready in case browser blocks initial autoplay
+  bindUnlock();
 })();
