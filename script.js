@@ -138,6 +138,8 @@ if ('IntersectionObserver' in window) {
         const b = data[i + 2];
         const brightness = (r + g + b) / 3;
         if (brightness < 22) continue;
+        // Skip pure white background so only the face & suit form on the dark hero
+        if (r > 240 && g > 240 && b > 240) continue;
 
         const radius = brightness > 180 ? 2.1 : brightness > 110 ? 1.7 : 1.3;
         const angle = Math.random() * Math.PI * 2;
