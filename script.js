@@ -236,3 +236,81 @@ if ('IntersectionObserver' in window) {
     animate();
   };
 })();
+
+
+// ─── HERO TYPING ANIMATION ───
+(function initTyping() {
+  const el = document.getElementById('nf-typed-role');
+  if (!el || reducedMotion) return;
+  const roles = ['Full Stack Developer', 'Backend Developer', 'AI Enthusiast'];
+  let roleIdx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function tick() {
+    const current = roles[roleIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+      if (charIdx === current.length) {
+        deleting = true;
+        setTimeout(tick, 1500);
+        return;
+      }
+      setTimeout(tick, 75);
+    } else {
+      el.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+      if (charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(tick, 350);
+        return;
+      }
+      setTimeout(tick, 45);
+    }
+  }
+  tick();
+})();
+
+// ─── CUSTOM CURSOR GLOW (DESKTOP) ───
+(function initCursorGlow() {
+  if (reducedMotion || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  const glow = document.createElement('div');
+  glow.className = 'nf-cursor-glow';
+  document.body.appendChild(glow);
+
+  let mx = -300, my = -300, gx = -300, gy = -300;
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    glow.style.opacity = '1';
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => {
+    glow.style.opacity = '0';
+  });
+
+  function loop() {
+    gx += (mx - gx) * 0.14;
+    gy += (my - gy) * 0.14;
+    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate(-50%, -50%)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ─── 3D TILT EFFECT ON PROJECT CARDS ───
+(function initTiltCards() {
+  if (reducedMotion || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  document.querySelectorAll('.nf-project-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+})();

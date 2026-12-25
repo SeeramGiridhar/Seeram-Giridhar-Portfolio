@@ -931,3 +931,104 @@ img { max-width: 100%; display: block; }
     pointer-events: none;
   }
 }
+
+
+/* ─── ANIMATED HERO ORBS & GRADIENT TITLE ─── */
+.nf-hero-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nf-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.32;
+  animation: nfOrbFloat 14s ease-in-out infinite alternate;
+}
+
+.nf-orb-1 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #e50914 0%, transparent 70%);
+  top: 10%;
+  left: 8%;
+}
+
+.nf-orb-2 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #831010 0%, transparent 70%);
+  bottom: 5%;
+  right: 18%;
+  animation-delay: -6s;
+}
+
+@keyframes nfOrbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, -28px) scale(1.12); }
+}
+
+.nf-billboard-title {
+  background: linear-gradient(120deg, #ffffff 30%, #ff4d55 65%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ─── TYPING ANIMATION ─── */
+.nf-typing-line {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e50914;
+  letter-spacing: 0.5px;
+  margin: -6px 0 14px;
+  min-height: 1.6em;
+}
+
+.nf-caret {
+  display: inline-block;
+  margin-left: 2px;
+  color: #fff;
+  animation: nfBlink 0.9s step-end infinite;
+}
+
+@keyframes nfBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── CUSTOM CURSOR GLOW (DESKTOP ONLY) ─── */
+.nf-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.14) 0%, transparent 68%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: opacity 0.25s ease;
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nf-cursor-glow { display: none; }
+}
+
+/* ─── 3D TILT PROJECT CARDS ─── */
+.nf-project-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+/* ─── MOBILE HEADER OVERLAP FIX ─── */
+@media (max-width: 600px) {
+  .nf-billboard { padding-top: 96px; }
+}
