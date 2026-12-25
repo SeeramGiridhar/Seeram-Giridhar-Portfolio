@@ -181,7 +181,7 @@ if (toggle && nav) {
   const octxOverlay = overlay.getContext('2d');
   if (!ctx || !octxOverlay) return;
 
-  const size = 420;
+  const size = 460;
   canvas.width = size;
   canvas.height = size;
 
@@ -337,24 +337,26 @@ if (toggle && nav) {
       const targetX = rect.left + p.nx * rect.width;
       const targetY = rect.top + p.ny * rect.height;
       // Start scattered across the ENTIRE screen with slight margin outside edges too
-      const startX = (Math.random() * 1.18 - 0.09) * vw;
-      const startY = (Math.random() * 1.18 - 0.09) * vh;
-      const delay = Math.random() * 0.38; // staggered wave convergence
+      const startX = (Math.random() * 1.08 - 0.04) * vw;
+      const startY = (Math.random() * 1.08 - 0.04) * vh;
+      const delay = 0.35 + Math.random() * 0.42; // 0.35s full-screen ember hold -> wave convergence
       return {
         sx: startX,
         sy: startY,
         tx: targetX,
         ty: targetY,
-        r: Math.max(1.05, p.r * (rect.width / size) * 1.05),
+        r: Math.max(1.1, p.r * (rect.width / size) * 1.02),
         color: p.color,
         delay,
-        dur: 1.55 + Math.random() * 0.55,
-        swirl: (Math.random() - 0.5) * 120
+        dur: 1.55 + Math.random() * 0.5,
+        swirl: (Math.random() - 0.5) * 130,
+        driftX: (Math.random() - 0.5) * 24,
+        driftY: (Math.random() - 0.5) * 24
       };
     });
 
     const t0 = performance.now();
-    const totalDuration = 2500; // ms for full storm convergence
+    const totalDuration = 2950; // ms: full-screen particles hold -> dramatic swirl into face
 
     function frame(now) {
       if (!tabVisible) {
@@ -364,7 +366,6 @@ if (toggle && nav) {
       const elapsed = (now - t0) * 0.001;
       octxOverlay.clearRect(0, 0, vw, vh);
 
-      // Update live target anchor in case viewport shifts slightly during hero settle
       const liveRect = container.getBoundingClientRect();
       const dxRect = liveRect.left - rect.left;
       const dyRect = liveRect.top - rect.top;
@@ -374,15 +375,22 @@ if (toggle && nav) {
         const f = flying[i];
         const raw = (elapsed - f.delay) / f.dur;
         if (raw < 1) allDone = false;
-        const p = Math.max(0, Math.min(1, raw));
-        // Smooth cubic ease-out with gentle arc swirl
-        const ease = 1 - Math.pow(1 - p, 3.2);
-        const arc = Math.sin(p * Math.PI) * f.swirl * (1 - p);
 
-        const tx = f.tx + dxRect;
-        const ty = f.ty + dyRect;
-        const x = f.sx + (tx - f.sx) * ease + arc;
-        const y = f.sy + (ty - f.sy) * ease - arc * 0.45;
+        let x, y;
+        if (raw <= 0) {
+          // Opening shimmer phase: particles float across the entire viewport before rushing in
+          const w = Math.sin(elapsed * 3 + i) * 0.5 + 0.5;
+          x = f.sx + f.driftX * w;
+          y = f.sy + f.driftY * (1 - w);
+        } else {
+          const p = Math.min(1, raw);
+          const ease = 1 - Math.pow(1 - p, 3.2);
+          const arc = Math.sin(p * Math.PI) * f.swirl * (1 - p);
+          const tx = f.tx + dxRect;
+          const ty = f.ty + dyRect;
+          x = f.sx + (tx - f.sx) * ease + arc;
+          y = f.sy + (ty - f.sy) * ease - arc * 0.45;
+        }
 
         octxOverlay.fillStyle = f.color;
         octxOverlay.beginPath();
@@ -489,10 +497,8 @@ if (toggle && nav) {
       return;
     }
 
-    // Trigger full-screen particle collection RIGHT as the site opens (after brief paint)
-    requestAnimationFrame(() => {
-      setTimeout(() => runFullScreenGather(), 180);
-    });
+    // Launch full-screen particle storm immediately on load
+    requestAnimationFrame(() => runFullScreenGather());
 
     // Re-trigger full-screen transformation whenever user scrolls back to top from below!
     window.addEventListener('scroll', () => {
