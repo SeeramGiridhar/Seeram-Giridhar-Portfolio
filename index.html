@@ -82,7 +82,7 @@
         <p class="nf-typing-line" aria-live="polite"><span id="nf-typed-role">Full Stack Developer</span><span class="nf-caret">|</span></p>
         <p class="nf-billboard-synopsis">
           B.Tech Computer Science student (CGPA 7.38) who builds and deploys full-stack web applications using
-          <strong>Supabase</strong>, <strong>Vercel</strong>, and <strong>Netlify</strong>, including an AI medical
+          <strong>Supabase</strong>, <strong>Firebase</strong>, <strong>Cloudflare Workers</strong>, and <strong>Vercel</strong>, including an AI medical
           report analyzer powered by <strong>Google Gemini</strong>. Currently an <strong>SEO Intern at AIVI Intelligence</strong>.
         </p>
         <div class="nf-billboard-meta">
@@ -283,23 +283,24 @@
             </div>
           </article>
 
-          <article class="nf-project-card" id="project-cem">
+          <article class="nf-project-card" id="project-college-event-hub">
             <div class="nf-project-poster">
               <div class="nf-project-poster-bg" style="background: linear-gradient(135deg, #b20710 0%, #3d0c11 50%, #141414 100%);">
                 <span class="nf-poster-label">02</span>
               </div>
               <div class="nf-project-hover-info">
-                <h3>CEM</h3>
+                <h3>College Event Hub</h3>
                 <div class="nf-project-hover-meta">
                   <span class="nf-match">College Project</span>
                   <span>Admin + Student</span>
+                  <span>Deployed</span>
                 </div>
-                <p>Web portal with separate Student & Admin logins for managing college events and entry verification.</p>
+                <p>Live event portal with QR entry passes, Firestore security rules, and Cloudflare Workers.</p>
                 <div class="nf-chips">
-                  <span>Supabase</span><span>Netlify</span><span>JavaScript</span><span>GitHub</span>
+                  <span>Firebase</span><span>Cloudflare Workers</span><span>JavaScript</span><span>GitHub</span>
                 </div>
                 <div class="nf-project-hover-actions">
-                  <a class="nf-btn nf-btn-white nf-btn-sm" href="https://eventorga.netlify.app" target="_blank" rel="noreferrer">
+                  <a class="nf-btn nf-btn-white nf-btn-sm" href="https://college-event-hub.giridharpandu22.workers.dev" target="_blank" rel="noreferrer">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
                     Live Demo
                   </a>
@@ -309,27 +310,31 @@
             <div class="nf-project-detail">
               <div class="nf-project-detail-header">
                 <span class="nf-tag nf-tag-red">WEB APPLICATION</span>
-                <span class="nf-tag nf-tag-outline">College project</span>
+                <span class="nf-tag nf-tag-outline">Deployed online</span>
               </div>
-              <h3>College Event Management System <span>(CEM)</span></h3>
-              <p class="nf-project-synopsis">A web portal with separate Student and Admin logins for publishing and managing college events with unique entry-code verification.</p>
-              <div class="nf-project-case-grid nf-case-two">
-                <div>
-                  <h4>Admin flow</h4>
-                  <p>Create, edit, and delete events, view registration statistics, and verify student entry codes to mark attendance.</p>
-                </div>
+              <h3>College Event Hub <span>(college-event-system)</span></h3>
+              <p class="nf-project-synopsis">A deployed student and admin portal for publishing college events, managing registrations, and verifying attendance with QR passes and unique 8-character entry codes.</p>
+              <div class="nf-project-case-grid">
                 <div>
                   <h4>Student flow</h4>
-                  <p>Browse available events and register to receive a unique entry code for event check-in.</p>
+                  <p>Sign in with email or Google, claim a unique roll number, search events, and register for instant QR passes and 8-character entry codes.</p>
+                </div>
+                <div>
+                  <h4>Admin flow</h4>
+                  <p>Create, edit, and delete events, verify entry codes or scan QR passes at the gate, manage users, and view live attendance analytics.</p>
+                </div>
+                <div>
+                  <h4>Security &amp; Testing</h4>
+                  <p>Secured with Firestore Security Rules, Cloudflare Worker headers, Turnstile verification, and Vitest + Playwright test suites.</p>
                 </div>
               </div>
               <div class="nf-project-footer">
                 <div class="nf-chips">
-                  <span>Supabase</span><span>Netlify</span><span>JavaScript</span><span>GitHub</span>
+                  <span>Firebase</span><span>Cloudflare Workers</span><span>Tailwind CSS</span><span>Vitest &amp; Playwright</span>
                 </div>
                 <div style="display:flex;gap:14px;align-items:center;">
-                  <a class="nf-text-link" href="https://eventorga.netlify.app" target="_blank" rel="noreferrer">Live demo ↗</a>
-                  <a class="nf-text-link" href="https://github.com/SeeramGiridhar/CEM" target="_blank" rel="noreferrer">View source ↗</a>
+                  <a class="nf-text-link" href="https://college-event-hub.giridharpandu22.workers.dev" target="_blank" rel="noreferrer">Live demo ↗</a>
+                  <a class="nf-text-link" href="https://github.com/SeeramGiridhar/college-event-system" target="_blank" rel="noreferrer">View source ↗</a>
                 </div>
               </div>
             </div>
