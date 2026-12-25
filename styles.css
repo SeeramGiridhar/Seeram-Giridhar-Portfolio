@@ -899,10 +899,10 @@ img { max-width: 100%; display: block; }
 .nf-hero-portrait {
   position: absolute;
   top: 50%;
-  right: 5%;
+  right: 11%;
   transform: translateY(-48%);
-  width: min(44vw, 440px);
-  height: min(44vw, 440px);
+  width: min(42vw, 430px);
+  height: min(42vw, 430px);
   pointer-events: auto;
   z-index: 1;
 }
