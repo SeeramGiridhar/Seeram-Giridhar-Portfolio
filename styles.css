@@ -893,3 +893,40 @@ img { max-width: 100%; display: block; }
   .nf-project-hover-info { transition: none; }
   .nf-skill-card::before, .nf-cert-card::after { transition: none; }
 }
+
+
+/* ─── HERO MOLECULE PARTICLE PORTRAIT ─── */
+.nf-hero-portrait {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-48%);
+  width: min(44vw, 440px);
+  height: min(44vw, 440px);
+  pointer-events: auto;
+  z-index: 1;
+}
+
+#molecule-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nf-billboard-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .nf-hero-portrait {
+    top: auto;
+    bottom: 12px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 260px;
+    height: 260px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+}
