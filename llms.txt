@@ -1,0 +1,26 @@
+# Seeram Giridhar — Portfolio
+
+> B.Tech Computer Science Engineering student in Hyderabad, Telangana, India. Builds full-stack web applications using Supabase, Vercel, Netlify, and Google Gemini API. Currently an SEO Intern at AIVI Intelligence.
+
+## Profile
+- **Portfolio:** https://seeramgiridhar.github.io/Seeram-Giridhar-Portfolio/
+- **GitHub:** https://github.com/SeeramGiridhar
+- **LinkedIn:** https://www.linkedin.com/in/giridhar-seeram-715515385
+- **Email:** giridharpandu22@gmail.com
+- **Location:** Hyderabad, Telangana, India
+
+## Featured Projects
+- **IASO-MED** — AI-powered healthcare web application using Supabase, Vercel Serverless Functions, and Google Gemini API.
+  - Live: https://iaso-med.vercel.app/
+  - GitHub: https://github.com/SeeramGiridhar/IASO-MED
+- **College Event Management System (CEM)** — Student and Admin event portal with unique entry-code verification.
+  - Live: https://eventorga.netlify.app
+  - GitHub: https://github.com/SeeramGiridhar/CEM
+
+## Experience
+- **SEO Intern — AIVI Intelligence** (Nov 2026 – Present): On-page and technical SEO audits, JSON-LD, robots.txt, XML sitemap, llms.txt, and Lighthouse performance/accessibility evaluation (96 Desktop, 83 Mobile).
+
+## Education
+- **B.Tech, Computer Science Engineering** — St. Peter's Engineering College (2025 – 2028) | CGPA: 7.38
+- **Diploma, Electronics and Communication Engineering** — Central Institute of Tool Design, Hyderabad (2022 – 2025) | 69.38%
+- **Class X (SSC)** — Board of Secondary Education, Telangana (2022) | CGPA: 9.2
